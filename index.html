@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رمز — متجر الأنظمة البرمجية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident studio that ships real software.
+   IDEA: a workshop bench: the product you buy, already wearing your brand.
+   PICTURE: a live dashboard window and phone app, recoloured with the visitor's identity.
+   COLOUR and TYPE: navy dominant, beige ground, orange accent (all editable by admin); IBM Plex Sans Arabic.
+   LAYOUT: full-width bands, catalogue cards, packages inside home, chat as a side studio. */
+:root{color-scheme:light dark;
+--navy:#1b2a52;--acc:#e8681e;--beige:#e8dcc8;
+--navy2:color-mix(in srgb,var(--navy) 80%,#000);--acc2:color-mix(in srgb,var(--acc) 85%,#000);--sand:color-mix(in srgb,var(--beige) 45%,#fff);
+--bg:light-dark(var(--sand),#0f1630);--card:light-dark(#fffdf9,#17213e);--ink:light-dark(#131b36,#efe7da);
+--mute:light-dark(#5b6178,#a9aec3);--line:light-dark(color-mix(in srgb,var(--beige) 70%,#bbb),#2a3557);--soft:light-dark(color-mix(in srgb,var(--beige) 55%,#fff),#1d2848)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:auto}.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:0;cursor:pointer;font-weight:600;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-r{background:var(--acc);color:#fff}.btn-r:hover{background:var(--acc2)}
+.btn-n{background:var(--navy);color:#f4ede1}.btn-n:hover{background:var(--navy2)}
+.btn-o{background:transparent;border:1.5px solid currentColor}
+.btn-s{min-height:38px;padding:0 14px;font-size:14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+textarea{min-height:100px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0;accent-color:var(--acc)}
+input[type=color]{padding:3px;width:52px;height:46px;flex:none;cursor:pointer}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.field{margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+/* announcement + header */
+.ann{background:var(--acc);color:#fff;text-align:center;font-size:14px;font-weight:500;padding:8px 16px}
+header{position:sticky;top:0;z-index:30;background:var(--navy);color:#f4ede1}
+.hbar{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:1340px;margin:auto;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none}
+.logo svg{width:38px;height:38px;flex:none}
+.logo small{display:block;font-size:11px;font-weight:500;opacity:.65;line-height:1;margin-top:2px}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav.main a{padding:8px 12px;border-radius:8px;text-decoration:none;font-size:15px;opacity:.85}
+nav.main a.on,nav.main a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.burger{background:rgba(255,255,255,.08);border:0;color:inherit;width:44px;height:44px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.burger svg{width:22px;height:22px}
+.drawer{position:absolute;top:calc(100% + 6px);inset-inline-end:max(5vw,16px);width:min(300px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:14px;display:none}
+.drawer.open{display:block}
+.drawer .dnav{display:none;flex-direction:column;gap:2px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.drawer .dnav a{padding:10px 12px;border-radius:8px;text-decoration:none}.drawer .dnav a.on{background:var(--soft);font-weight:600}
+.drawer h4{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button{flex:1;min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:500}
+.langs button.on{background:var(--navy);color:#f4ede1;border-color:var(--navy)}
+.drawer .dlinks{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:6px}
+@media(max-width:860px){nav.main{display:none}.drawer .dnav{display:flex}.burger{margin-inline-start:auto}}
+/* hero */
+.hero{background:var(--navy);color:#f4ede1;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 35%,transparent),transparent 65%);inset-inline-start:-180px;top:-200px;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.hero .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.hero p.lead{font-size:18px;opacity:.85;max-width:34em}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px;border-top:1px solid rgba(244,237,225,.18);padding-top:18px}
+.stats b{display:block;font-size:26px}.stats span{font-size:14px;opacity:.75}
+.stage{position:relative;height:clamp(340px,40vw,460px);direction:ltr}
+.win{position:absolute;top:0;left:0;right:12%;bottom:12%;background:#fff;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+.win .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#eef0f5}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#cfd3de}.win .bar i:first-child{background:var(--acc)}
+.win .bar span{margin-left:10px;flex:1;background:#fff;border-radius:6px;font-size:11px;color:#667;padding:2px 10px}
+.win .in{flex:1;display:grid;grid-template-columns:22% 1fr;min-height:0}
+.win .sb{background:var(--navy);padding:14px 10px;display:flex;flex-direction:column;gap:9px}
+.win .sb b{height:20px;border-radius:6px;background:var(--acc);width:60%;margin-bottom:8px}
+.win .sb i{height:8px;border-radius:4px;background:rgba(255,255,255,.22)}
+.win .sb i:nth-child(3){background:rgba(255,255,255,.55)}
+.win .mn{padding:14px;display:flex;flex-direction:column;gap:12px;background:#f7f5f1}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kp div{background:#fff;border-radius:8px;padding:8px;font:600 15px/1.2 system-ui;color:#1b2235}
+.kp div small{display:block;font-size:9px;font-weight:500;color:#8a8f9e;margin-bottom:3px}
+.chart{flex:1;background:#fff;border-radius:8px;padding:10px;display:flex;align-items:flex-end;gap:6%;min-height:60px}
+.chart i{flex:1;background:var(--beige);border-radius:4px 4px 0 0;transform-origin:bottom;animation:grow 1s ease-out both}
+.chart i:nth-child(5),.chart i:nth-child(7){background:var(--acc)}
+@keyframes grow{from{transform:scaleY(0)}}
+.ph{position:absolute;right:0;bottom:0;width:27%;aspect-ratio:9/18;background:#fff;border:7px solid #0e1530;border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column}
+.ph .hd{background:var(--acc);height:20%;padding:8px}.ph .hd i{display:block;width:55%;height:8px;border-radius:4px;background:rgba(255,255,255,.7)}
+.ph .gd{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+.ph .gd i{background:var(--beige);border-radius:8px}.ph .gd i:nth-child(2){background:var(--navy)}
+.ph .ft{height:20px;margin:0 8px 8px;border-radius:7px;background:var(--navy)}
+.tagf{position:absolute;left:6%;bottom:2%;background:#fff;color:#1b2235;border-radius:12px;padding:9px 13px;box-shadow:0 14px 30px rgba(0,0,0,.3);font:600 13px/1.3 "IBM Plex Sans Arabic",sans-serif;display:flex;align-items:center;gap:8px;direction:rtl}
+.tagf span{display:flex;gap:3px}.tagf span i{width:14px;height:14px;border-radius:50%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:300px}}
+/* strip */
+.strip{background:var(--navy2);color:#f4ede1;padding:14px max(5vw,16px)}
+.strip .wrap{display:flex;gap:10px 26px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:14px;opacity:.85;direction:ltr}
+.strip b{font-weight:600}
+/* sections */
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.feat svg{width:36px;height:36px;color:var(--acc);margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps div{padding:18px 20px;border-inline-start:3px solid var(--beige)}
+.steps div b{display:block;font-size:36px;color:var(--acc);line-height:1}
+.idshow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.idshow ul{list-style:none;padding:0;margin:0 0 20px}.idshow li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.idshow li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-top:9px}
+.fakechat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 40px rgba(20,28,56,.1)}
+@media(max-width:760px){.idshow{grid-template-columns:minmax(0,1fr)}}
+.cta{background:var(--acc);color:#fff;border-radius:20px;padding:clamp(24px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{margin:0}
+/* product cards */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.chip.on{background:var(--navy);color:#f4ede1;border-color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,28,56,.12)}
+.pc .top{height:120px;display:flex;align-items:center;justify-content:center;position:relative}
+.pc .top svg{width:56px;height:56px}
+.pc .tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.9);color:#141c38;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.pc .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.pc .price{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:12px;font-size:14px}
+.pc .price b{font-size:18px;color:var(--acc);white-space:nowrap}
+.stack{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.stack span{font-size:12px;background:var(--soft);padding:2px 9px;border-radius:6px;direction:ltr}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pkg{border-radius:18px;padding:26px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.pkg.full{background:var(--navy);color:#f4ede1;border-color:var(--navy)}
+.pkg ul{list-style:none;padding:0;margin:14px 0 20px;flex:1}
+.pkg li{padding:7px 0;padding-inline-start:26px;position:relative;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.pkg li::before{content:"";position:absolute;inset-inline-start:2px;top:15px;width:12px;height:6px;border-inline-start:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.pkg .badge{align-self:flex-start;background:var(--acc);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+@media(max-width:700px){.pk{grid-template-columns:minmax(0,1fr)}}
+/* product page */
+.pd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.pd .shot{border-radius:18px;height:260px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}.pd .shot svg{width:90px;height:90px}
+.opt{display:block;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;cursor:pointer;background:var(--card)}
+.opt:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
+.opt input{margin-inline-end:8px}.opt .row{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sticky{position:sticky;top:90px}
+@media(max-width:820px){.pd{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
+.fl{list-style:none;padding:0;margin:0}.fl li{padding:9px 0;border-bottom:1px solid var(--line)}
+/* support */
+.sup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
+@media(max-width:820px){.sup{grid-template-columns:minmax(0,1fr)}}
+.contact div{padding:14px 0;border-bottom:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}
+footer{background:var(--navy2);color:#f4ede1;padding:32px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;opacity:.85}
+/* chat */
+.fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:40;height:58px;padding:0 20px 0 16px;border-radius:999px;background:var(--acc);color:#fff;border:0;box-shadow:0 12px 28px rgba(0,0,0,.28);cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600}
+.fab svg{width:26px;height:26px}
+@media(max-width:600px){.fab span{display:none}.fab{width:58px;padding:0;justify-content:center}}
+.chat{position:fixed;bottom:88px;inset-inline-end:18px;z-index:41;width:min(420px,calc(100vw - 24px));height:min(660px,calc(100vh - 110px));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+.chat .ch{background:var(--navy);color:#f4ede1;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.av svg{width:22px;height:22px}
+.chat .ch div{flex:1;line-height:1.25}.chat .ch small{display:flex;align-items:center;gap:5px;font-size:12px;opacity:.75}
+.chat .ch small i{width:7px;height:7px;border-radius:50%;background:#5bd28a}
+.chat .ch button{background:rgba(255,255,255,.08);border:0;color:inherit;width:36px;height:36px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat .ch button svg{width:18px;height:18px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--bg) 60%,var(--card))}
+.m{max-width:86%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;font-size:15px;line-height:1.55}
+.m.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-start-start-radius:4px}
+.m.me{background:var(--navy);color:#f4ede1;align-self:flex-end;border-start-end-radius:4px}
+.typing{display:inline-flex;gap:4px;padding:4px 0}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.qr{display:flex;flex-wrap:wrap;gap:6px}
+.qr button{min-height:36px;padding:0 13px;border-radius:999px;border:1.5px solid var(--acc);background:var(--card);color:var(--acc2);cursor:pointer;font-size:14px;font-weight:500}
+.qr button:hover{background:var(--acc);color:#fff}
+.dock{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;border-top:1px solid var(--line)}
+.dock button{flex:none;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:13px}
+.mini{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:start;width:100%}
+.mini i{width:38px;height:38px;border-radius:9px;flex:none}
+.cin{display:flex;gap:8px;padding:10px}.cin input{min-height:44px}
+.idf{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;width:100%}
+.idf .field{margin-bottom:12px}
+.idf input:not([type=color]):not([type=checkbox]),.idf select{min-height:40px;padding:6px 10px}
+.idf textarea{min-height:70px}
+.idf h5{margin:4px 0 10px;font-size:14px;color:var(--acc2)}
+.crow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.crow input[type=color]{width:40px;height:40px}
+.crow input.hex{direction:ltr;font-family:ui-monospace,monospace;text-transform:uppercase}
+.crow .x{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.pres{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.pres button{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:0;cursor:pointer;height:26px;background:none}
+.pres button i{width:16px}
+.up{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--line);border-radius:12px;padding:10px;cursor:pointer;font-size:14px;font-weight:500;margin:0}
+.up img,.up .ph0{width:44px;height:44px;border-radius:10px;object-fit:contain;background:var(--soft);flex:none}
+.prev{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:8px 0;background:#fff;color:#222}
+.prev .pb{padding:11px 12px;display:flex;align-items:center;gap:10px;font-weight:700}
+.prev .pl{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:8px;overflow:hidden;flex:none}
+.prev .pl img{width:100%;height:100%;object-fit:contain;background:#fff}
+.prev .pc2{padding:10px 12px;font-size:13px}
+.prev .pal{display:flex;height:8px}.prev .pal i{flex:1}
+.prev .pbtn{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:6px;color:#fff;font-size:12px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(10,14,30,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.modal{background:var(--card);border-radius:18px;width:min(560px,100%);max-height:92vh;overflow-y:auto;padding:24px}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.pay label{border:1.5px solid var(--line);border-radius:10px;padding:10px;font-weight:500;cursor:pointer;margin:0}
+.pay label:has(input:checked){border-color:var(--acc)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;z-index:60;display:none}
+/* admin */
+.adm{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}
+.side{display:flex;flex-direction:column;gap:4px}
+.side button{text-align:start;background:none;border:0;padding:11px 14px;border-radius:10px;cursor:pointer;font-weight:500}
+.side button.on{background:var(--navy);color:#f4ede1}
+@media(max-width:760px){.adm{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto}.side button{flex:none}}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.kpi b{display:block;font-size:28px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.set h3{margin-bottom:14px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:500;margin:0;cursor:pointer}
+.tog:last-child{border-bottom:0}
+.tog input{width:44px;height:24px;appearance:none;background:var(--line);border-radius:999px;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.tog input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.tog input:checked{background:var(--acc)}.tog input:checked::after{inset-inline-start:23px}
+.cpick{display:flex;gap:8px;align-items:center}
+.savebar{position:sticky;bottom:12px;display:flex;gap:10px;justify-content:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:11px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600}td.n{text-align:end;white-space:nowrap}
+td select{min-height:36px;padding:4px 8px;font-size:14px}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.st-a{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc2)}.st-b{background:#dfe4f3;color:#1b2a52}
+.empty{padding:30px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.closed{background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+@media(max-width:600px){table{font-size:13px}.stack2 thead{display:none}.stack2 tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack2 td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack2 td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.stack2 td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack2 td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="ann" id="ann" hidden></div>
+<header><div class="hbar">
+  <a class="logo" href="#home" aria-label="home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--acc)"/><path d="M15.5 13 9 20l6.5 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.5 13 31 20l-6.5 7" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="2.6" fill="var(--beige)"/></svg>
+    <span><span id="brand">رمز</span><small id="brandSub">Source Code Store</small></span></a>
+  <nav class="main" id="nav"></nav>
+  <button class="burger" id="burger" aria-label="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <div class="drawer" id="drawer"></div>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span id="fabT"></span></button>
+<section class="chat" id="chat" aria-label="assistant">
+  <div class="ch"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></span>
+    <div><b id="chatTitle"></b><small><i></i><span id="chatSub"></span></small></div>
+    <button id="chatR" aria-label="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button>
+    <button id="chatX" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="dock" id="dock"></div>
+  <form class="cin" id="cform"><input id="cinput" autocomplete="off"><button class="btn btn-r btn-s" id="csend"></button></form>
+</section>
+
+<div class="ov" id="ov"><div class="modal" id="modal" role="dialog"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ---------- i18n ---------- */
+const T={
+ar:{home:"الرئيسية",store:"المنتجات",packages:"الباقات",support:"خدمة العملاء",admin:"لوحة الأدمن",lang:"لغة الموقع",menu:"القائمة",
+eyebrow:"سورس كود كامل + تنفيذ اختياري",heroT:"أنظمة برمجية جاهزة، بهويتك أنت",heroP:"متاجر إلكترونية، تطبيقات جوال، مواقع وأنظمة إدارة — اشترِ الكود وشغّله بنفسك، أو دعنا نبنيه بهويتك وننفّذه لك من البداية للإطلاق.",
+browse:"تصفّح الأنظمة",askBot:"ابدأ مع المساعد",st1:"نظام جاهز",st2:"لغات",st3:"باقتان واضحتان",applied:"هويتك مطبّقة",
+whyT:"لماذا رمز؟",w1t:"سورس كود كامل",w1:"ملكية كاملة للكود بدون اشتراكات شهرية أو قيود على عدد النطاقات.",w2t:"هويتك داخل النظام",w2:"المساعد يجمع ألوانك وشعارك ونبذة مشروعك ويجهزها لتُطبَّق قبل التسليم.",w3t:"خدمة عملاء برمجية",w3:"فريق مطورين يجيب عن أسئلتك التقنية ويساعدك في التركيب والتعديل.",w4t:"توثيق وتحديثات",w4:"دليل تركيب خطوة بخطوة وتحديثات أمنية للكود بعد الشراء.",
+howT:"كيف تعمل المنصة",h1:"اختر النظام",h1p:"تصفح الأنظمة أو اسأل المساعد ليقترح الأنسب لنشاطك.",h2:"حدّد الباقة",h2p:"كود فقط تنفّذه بنفسك، أو بناء كامل مع التنفيذ.",h3:"أنشئ هويتك",h3p:"ألوانك بلا حدود، شعارك، ونبذة عن مشروعك — داخل المحادثة.",h4:"استلم وأطلق",h4p:"تحميل الكود فوراً، أو تسليم النظام جاهزاً على خادمك.",
+idsT:"صمّم هوية نظامك مع المساعد",idsP:"قبل الشراء، يجهّز المساعد ملف هويتك ويُرفقه بطلبك ليعمل عليه فريق التنفيذ مباشرة.",ids1:"اختر أي عدد من الألوان بالمنتقي أو بكود HEX",ids2:"ارفع شعارك (PNG أو JPG أو SVG)",ids3:"اكتب نبذة عن مشروعك وجمهورك",ids4:"معاينة مباشرة لشكل نظامك",idsBtn:"صمّم هويتي الآن",
+fc1:"أبغى متجر لعطوراتي بألوان ذهبية وأسود",fc2:"تمام! اقترحت لك «المتجر الإلكتروني المتكامل». ارفع شعارك واختر ألوانك:",
+featured:"أنظمة مختارة",all:"عرض الكل",cats:{all:"الكل",store:"متاجر",app:"تطبيقات",web:"مواقع",system:"أنظمة إدارة"},
+from:"يبدأ من",cur:"ر.س",view:"التفاصيل",
+pkT:"باقتان، والاختيار لك",pkP:"كل نظام متوفر بالباقتين. السعر يختلف حسب النظام.",cmpT:"مقارنة أسعار الأنظمة",
+pA:"الكود فقط",pAd:"السورس كود والتنفيذ خارجي — تقوم به بنفسك أو بفريقك.",pAf:["السورس كود الكامل مع قاعدة البيانات","دليل التركيب والتشغيل","تحديثات الكود لمدة 6 أشهر","دعم فني عبر التذاكر لمدة 30 يوماً","ترخيص استخدام لمشروع واحد"],
+pB:"بناء كامل مع التنفيذ",pBd:"نبني النظام بهويتك ونركّبه ونطلقه لك.",pBf:["كل ما في باقة الكود","تطبيق هويتك: الألوان، الشعار، المحتوى","التركيب على الاستضافة وربط النطاق","رفع التطبيقات على المتاجر (للتطبيقات)","تدريب فريقك على لوحة التحكم","دعم وصيانة 3 أشهر"],
+popular:"الأكثر طلباً",choose:"اختر نظاماً",buy:"اطلب الآن",ctaT:"جاهز تطلق مشروعك؟",ctaP:"المساعد يرشّح لك النظام ويجهّز هويتك في دقائق.",
+stack:"التقنيات",features:"المزايا",delivery:"مدة التسليم",instant:"تحميل فوري بعد التأكيد",days:"يوم عمل",demo:"اطلب عرضاً مباشراً",makeId:"صمّم هويتي لهذا النظام",closedMsg:"استقبال الطلبات متوقف مؤقتاً. تواصل مع خدمة العملاء.",
+supT:"خدمة العملاء البرمجية",supP:"أسئلة قبل الشراء، مساعدة في التركيب، أو طلب تعديل خاص — افتح تذكرة ويرد عليك مطوّر.",
+name:"الاسم",email:"البريد الإلكتروني",phone:"رقم الجوال",type:"نوع الطلب",msg:"الرسالة",send:"إرسال",
+tt:{pre:"استفسار قبل الشراء",install:"مساعدة في التركيب",custom:"تعديل أو تطوير خاص",bug:"مشكلة تقنية"},
+hours:"ساعات العمل",hoursV:"الأحد – الخميس، 9 ص – 9 م (بتوقيت الرياض)",resp:"متوسط الرد",respV:"خلال ساعتين في أوقات العمل",
+faqT:"أسئلة شائعة",faq:[["هل أملك الكود بعد الشراء؟","نعم، تحصل على السورس كود كاملاً وترخيص استخدام لمشروعك، ويمكنك تعديله كما تشاء."],["ما الفرق بين الباقتين؟","باقة الكود تعطيك الملفات وتقوم بالتنفيذ بنفسك. باقة البناء الكامل نطبّق فيها هويتك ونركّب النظام ونطلقه لك."],["هل يمكن إضافة ميزات غير موجودة؟","نعم، افتح تذكرة من نوع «تعديل أو تطوير خاص» وسنرسل لك عرض سعر."],["كيف يتم الدفع؟","بعد إرسال الطلب يتواصل معك فريق المبيعات لتأكيده وإرسال رابط الدفع."]],
+ticketOk:"تم إرسال تذكرتك. رقمها",orderOk:"تم استلام طلبك",orderOkP:"سيتواصل معك فريقنا خلال ساعات العمل لتأكيد الطلب وإرسال رابط الدفع. رقم الطلب:",
+checkout:"إتمام الطلب",pkg:"الباقة",total:"الإجمالي",payM:"طريقة الدفع المفضلة",pays:["مدى","Apple Pay","بطاقة ائتمانية","تحويل بنكي"],attachId:"إرفاق هوية من المساعد",noId:"بدون — سأرسلها لاحقاً",notes:"ملاحظات",confirm:"تأكيد الطلب",cancel:"إلغاء",close:"إغلاق",req:"يرجى تعبئة الاسم والبريد",
+chatT:"مساعد رمز",chatSub:"متصل الآن · يرد فوراً",chatPh:"اكتب سؤالك أو صف مشروعك…",chatSend:"إرسال",chatFab:"المساعد",
+hi:"أهلاً بك في رمز 👋\nأقدر أساعدك في:\n• اختيار النظام والباقة المناسبة لمشروعك\n• تصميم هوية نظامك: ألوانك، شعارك، ونبذة مشروعك",
+q1:"ساعدني أختار نظاماً",q2:"صمّم هوية لنظامي",q3:"الفرق بين الباقتين",q4:"تواصل مع الدعم",q5:"الأسعار",
+askType:"ما نوع نشاطك أو مشروعك؟",ty:{store:"متجر إلكتروني",delivery:"توصيل وطلبات",booking:"حجوزات ومواعيد",edu:"تعليم ودورات",company:"موقع شركة",realestate:"عقارات",pos:"نقاط بيع",food:"مطعم ومقهى"},
+askPkg:"هل لديك مطوّر ينفذ النظام، أم تريدنا ننفذه لك؟",ownDev:"لدي مطوّر — الكود فقط",weBuild:"نفّذوه لي بالكامل",
+rec:"أنصحك بهذا النظام:",recPkgA:"باقة «الكود فقط» مناسبة لك. تقدر برضه تجهّز هويتك الآن ليستخدمها مطوّرك.",recPkgB:"باقة «البناء الكامل مع التنفيذ» مناسبة لك — خلنا نصمّم هويتك:",
+idIntro:"لنصمّم هوية نظامك. كل شيء يظهر في المعاينة مباشرة:",
+idSys:"النظام",idName:"اسم العلامة",idTag:"الشعار النصي (اختياري)",idAbout:"نبذة عن المشروع",idAboutPh:"ماذا تقدم؟ من جمهورك؟ ما الذي يميزك؟",
+idColors:"ألوان الهوية",idColorsN:"الأول أساسي والثاني للأزرار — أضف ما تشاء",idAdd:"+ إضافة لون",idPresets:"اقتراحات سريعة",
+idLogo:"الشعار",idUp:"ارفع صورة الشعار",idUpN:"PNG أو JPG أو SVG",idRm:"إزالة",idLogoBad:"الملف ليس صورة صالحة",
+idDomain:"النطاق المرغوب",idLangs:"لغات النظام",idSave:"حفظ الهوية",idSaved:"حُفظت هويتك ✔ ستُرفق بطلبك تلقائياً عند الشراء.",idNeed:"اكتب اسم العلامة أولاً",
+sec1:"الأساسيات",sec2:"الألوان",sec3:"الشعار والنطاق",
+pkgDiff:"• الكود فقط: تستلم السورس كود وتنفّذه بنفسك أو بمطوّرك.\n• البناء الكامل: نطبّق هويتك ونركّب النظام ونطلقه، مع دعم 3 أشهر.",
+goSup:"افتح صفحة الدعم وارسل تذكرة، أو اسألني هنا مباشرة.",
+aiOff:"المساعد الذكي غير متاح الآن، استخدم الأزرار.",
+admT:"لوحة تحكم المنصة",admLock:"هذه اللوحة لإدارة المنصة فقط.",admPass:"كلمة المرور",admIn:"دخول",admBad:"كلمة مرور غير صحيحة",
+overview:"نظرة عامة",orders:"الطلبات",tickets:"التذاكر",ids:"الهويات",products:"المنتجات",settings:"التحكم بالموقع",
+kO:"طلبات جديدة",kR:"قيمة الطلبات",kT:"تذاكر مفتوحة",kI:"هويات محفوظة",
+oNo:"رقم",cust:"العميل",prod:"المنتج",amt:"المبلغ",status:"الحالة",
+sts:{new:"جديد",progress:"قيد التنفيذ",done:"مكتمل",cancel:"ملغي"},
+noData:"لا توجد بيانات بعد.",visible:"ظاهر",save:"حفظ التغييرات",addP:"إضافة منتج",saved:"تم الحفظ",reset:"استعادة الافتراضي",
+sBrand:"اسم المنصة والتواصل",setName:"اسم المنصة",setWa:"واتساب الدعم",setMail:"بريد الدعم",
+sColors:"ألوان المنصة",cNavy:"الكحلي (الأساسي)",cAcc:"البرتقالي (التمييز)",cBeige:"البيج (الخلفية)",
+sHero:"نصوص الواجهة الرئيسية",heroTL:"العنوان",heroPL:"الوصف",heroN:"اتركه فارغاً لاستخدام النص الافتراضي",
+sSec:"أقسام الصفحة الرئيسية",secs:{feat:"لماذا نحن",prods:"أنظمة مختارة",steps:"كيف تعمل",idshow:"قسم تصميم الهوية",pk:"الباقات",faq:"الأسئلة الشائعة",cta:"دعوة للإجراء"},
+sAnn:"شريط الإعلانات",annOn:"إظهار الشريط",annTx:"نص الإعلان",
+sChat:"الشات بوت",chatOn:"تفعيل المساعد",chatHi:"رسالة الترحيب (اختياري)",
+sLang:"اللغات",langOn:"اللغات المفعّلة",defLang:"اللغة الافتراضية",
+sStore:"المتجر",ordersOpen:"استقبال الطلبات",
+localNote:"البيانات محفوظة في هذا المتصفح فقط. عند فتح الصفحة المنشورة مع تسجيل الدخول تُحفظ الطلبات في قاعدة بيانات مشتركة.",
+sharedNote:"متصل بقاعدة البيانات المشتركة — تظهر هنا طلبات جميع العملاء.",
+rights:"جميع الحقوق محفوظة",sample:"الأسعار والمنتجات المعروضة أمثلة قابلة للتعديل من لوحة الأدمن.",logout:"خروج",cat:"التصنيف",priceA:"سعر الكود",priceB:"سعر البناء الكامل",dDays:"أيام التنفيذ",colors:"الألوان",about:"النبذة"},
+en:{home:"Home",store:"Products",packages:"Packages",support:"Support",admin:"Admin",lang:"Language",menu:"Menu",
+eyebrow:"Full source code + optional build",heroT:"Ready-made software, in your brand",heroP:"E-commerce stores, mobile apps, websites and management systems — buy the code and run it yourself, or let us build it with your brand and launch it for you.",
+browse:"Browse systems",askBot:"Start with the assistant",st1:"ready systems",st2:"languages",st3:"clear packages",applied:"Your identity applied",
+whyT:"Why Ramz?",w1t:"Full source code",w1:"You own the code outright — no monthly subscriptions, no domain limits.",w2t:"Your identity inside",w2:"The assistant collects your colours, logo and project brief and prepares them before delivery.",w3t:"Developer support",w3:"A team of developers answers technical questions and helps with setup and changes.",w4t:"Docs and updates",w4:"Step-by-step install guide and security updates after purchase.",
+howT:"How it works",h1:"Pick a system",h1p:"Browse or ask the assistant to suggest the best fit.",h2:"Choose a package",h2p:"Code only, or a full build with deployment.",h3:"Design your identity",h3p:"Unlimited colours, your logo and a project brief — in the chat.",h4:"Receive and launch",h4p:"Instant code download, or a ready system on your server.",
+idsT:"Design your system's identity with the assistant",idsP:"Before you buy, the assistant builds your identity file and attaches it to your order for the build team.",ids1:"Pick any number of colours, by picker or HEX",ids2:"Upload your logo (PNG, JPG or SVG)",ids3:"Write a brief about your project and audience",ids4:"Live preview of your system",idsBtn:"Design my identity",
+fc1:"I want a perfume store in gold and black",fc2:"Great! I suggest the “Complete e-commerce store”. Upload your logo and pick your colours:",
+featured:"Featured systems",all:"View all",cats:{all:"All",store:"Stores",app:"Apps",web:"Websites",system:"Management"},
+from:"From",cur:"SAR",view:"Details",
+pkT:"Two packages, your call",pkP:"Every system comes in both packages. Price depends on the system.",cmpT:"Price comparison",
+pA:"Code only",pAd:"Source code only — you or your team handle deployment.",pAf:["Full source code with database","Installation guide","Code updates for 6 months","Ticket support for 30 days","License for one project"],
+pB:"Full build + deployment",pBd:"We build it with your brand, install and launch it.",pBf:["Everything in Code only","Your identity applied: colours, logo, content","Hosting setup and domain","App store publishing (apps)","Admin training for your team","3 months of support"],
+popular:"Most popular",choose:"Choose a system",buy:"Order now",ctaT:"Ready to launch?",ctaP:"The assistant suggests a system and prepares your identity in minutes.",
+stack:"Tech stack",features:"Features",delivery:"Delivery",instant:"Instant download after confirmation",days:"working days",demo:"Request a live demo",makeId:"Design my identity for this system",closedMsg:"Orders are paused. Please contact support.",
+supT:"Developer customer service",supP:"Pre-sales questions, installation help or a custom change — open a ticket and a developer replies.",
+name:"Name",email:"Email",phone:"Phone",type:"Request type",msg:"Message",send:"Send",
+tt:{pre:"Pre-sales question",install:"Installation help",custom:"Custom change",bug:"Technical issue"},
+hours:"Working hours",hoursV:"Sun – Thu, 9 am – 9 pm (Riyadh time)",resp:"Average reply",respV:"Within 2 hours in working hours",
+faqT:"FAQ",faq:[["Do I own the code?","Yes — you get the full source code and a license for your project, and may modify it freely."],["What's the difference between packages?","Code only gives you the files to deploy yourself. Full build applies your identity and we install and launch it."],["Can you add missing features?","Yes — open a “Custom change” ticket and we'll send a quote."],["How do I pay?","After you submit an order, our sales team confirms it and sends a payment link."]],
+ticketOk:"Ticket sent. Number",orderOk:"Order received",orderOkP:"Our team will contact you to confirm and send a payment link. Order number:",
+checkout:"Checkout",pkg:"Package",total:"Total",payM:"Preferred payment",pays:["mada","Apple Pay","Credit card","Bank transfer"],attachId:"Attach identity from assistant",noId:"None — I'll send it later",notes:"Notes",confirm:"Confirm order",cancel:"Cancel",close:"Close",req:"Please fill in name and email",
+chatT:"Ramz assistant",chatSub:"Online · replies instantly",chatPh:"Ask a question or describe your project…",chatSend:"Send",chatFab:"Assistant",
+hi:"Welcome to Ramz 👋\nI can help you:\n• pick the right system and package\n• design your system's identity: colours, logo and project brief",
+q1:"Help me choose",q2:"Design my identity",q3:"Package difference",q4:"Contact support",q5:"Prices",
+askType:"What kind of business or project?",ty:{store:"Online store",delivery:"Delivery & orders",booking:"Bookings",edu:"Education",company:"Company site",realestate:"Real estate",pos:"Point of sale",food:"Restaurant & café"},
+askPkg:"Do you have a developer, or should we build it for you?",ownDev:"I have a developer — code only",weBuild:"Build it for me",
+rec:"I recommend this system:",recPkgA:"The “Code only” package fits you. You can still prepare your identity for your developer.",recPkgB:"The “Full build” package fits you — let's design your identity:",
+idIntro:"Let's design your system's identity. Everything shows in the live preview:",
+idSys:"System",idName:"Brand name",idTag:"Tagline (optional)",idAbout:"About the project",idAboutPh:"What do you offer? Who is your audience? What makes you different?",
+idColors:"Brand colours",idColorsN:"First is primary, second is for buttons — add as many as you like",idAdd:"+ Add colour",idPresets:"Quick ideas",
+idLogo:"Logo",idUp:"Upload your logo",idUpN:"PNG, JPG or SVG",idRm:"Remove",idLogoBad:"Not a valid image",
+idDomain:"Preferred domain",idLangs:"System languages",idSave:"Save identity",idSaved:"Identity saved ✔ It will be attached to your order.",idNeed:"Enter the brand name first",
+sec1:"Basics",sec2:"Colours",sec3:"Logo & domain",
+pkgDiff:"• Code only: you receive the source code and deploy it yourself.\n• Full build: we apply your identity, install and launch, with 3 months of support.",
+goSup:"Open the Support page to send a ticket, or ask me here.",
+aiOff:"The AI assistant isn't available right now — use the buttons.",
+admT:"Platform admin",admLock:"This panel is for platform admins only.",admPass:"Password",admIn:"Sign in",admBad:"Wrong password",
+overview:"Overview",orders:"Orders",tickets:"Tickets",ids:"Identities",products:"Products",settings:"Site control",
+kO:"New orders",kR:"Order value",kT:"Open tickets",kI:"Saved identities",
+oNo:"No.",cust:"Customer",prod:"Product",amt:"Amount",status:"Status",
+sts:{new:"New",progress:"In progress",done:"Done",cancel:"Cancelled"},
+noData:"No data yet.",visible:"Visible",save:"Save changes",addP:"Add product",saved:"Saved",reset:"Restore defaults",
+sBrand:"Name & contact",setName:"Platform name",setWa:"Support WhatsApp",setMail:"Support email",
+sColors:"Platform colours",cNavy:"Navy (primary)",cAcc:"Orange (accent)",cBeige:"Beige (background)",
+sHero:"Home hero text",heroTL:"Title",heroPL:"Description",heroN:"Leave empty to use the default text",
+sSec:"Home sections",secs:{feat:"Why us",prods:"Featured systems",steps:"How it works",idshow:"Identity section",pk:"Packages",faq:"FAQ",cta:"Call to action"},
+sAnn:"Announcement bar",annOn:"Show bar",annTx:"Announcement text",
+sChat:"Chatbot",chatOn:"Enable assistant",chatHi:"Welcome message (optional)",
+sLang:"Languages",langOn:"Enabled languages",defLang:"Default language",
+sStore:"Store",ordersOpen:"Accept orders",
+localNote:"Data is saved in this browser only. On the published page with sign-in, orders go to a shared database.",
+sharedNote:"Connected to the shared database — orders from all customers appear here.",
+rights:"All rights reserved",sample:"Products and prices shown are examples, editable from the admin panel.",logout:"Sign out",cat:"Category",priceA:"Code price",priceB:"Full build price",dDays:"Build days",colors:"Colours",about:"Brief"},
+fr:{home:"Accueil",store:"Produits",packages:"Formules",support:"Support",admin:"Admin",lang:"Langue",menu:"Menu",
+eyebrow:"Code source complet + réalisation en option",heroT:"Des logiciels prêts, à votre image",heroP:"Boutiques en ligne, applications mobiles, sites et systèmes de gestion — achetez le code et lancez-le vous-même, ou laissez-nous le construire à votre image.",
+browse:"Voir les systèmes",askBot:"Démarrer avec l'assistant",st1:"systèmes prêts",st2:"langues",st3:"formules claires",applied:"Votre identité appliquée",
+whyT:"Pourquoi Ramz ?",w1t:"Code source complet",w1:"Le code vous appartient — sans abonnement ni limite de domaines.",w2t:"Votre identité",w2:"L'assistant recueille couleurs, logo et présentation du projet.",w3t:"Support développeurs",w3:"Une équipe répond à vos questions techniques.",w4t:"Docs et mises à jour",w4:"Guide d'installation et mises à jour de sécurité.",
+howT:"Comment ça marche",h1:"Choisissez",h1p:"Parcourez ou demandez à l'assistant.",h2:"La formule",h2p:"Code seul, ou construction complète.",h3:"Votre identité",h3p:"Couleurs illimitées, logo et présentation — dans le chat.",h4:"Lancez",h4p:"Téléchargement immédiat ou système prêt.",
+idsT:"Concevez l'identité de votre système",idsP:"Avant l'achat, l'assistant prépare votre fichier d'identité et le joint à la commande.",ids1:"Autant de couleurs que vous voulez",ids2:"Téléversez votre logo",ids3:"Décrivez votre projet",ids4:"Aperçu en direct",idsBtn:"Concevoir mon identité",
+fc1:"Je veux une boutique de parfums en or et noir",fc2:"Parfait ! Je propose la « Boutique en ligne complète ». Ajoutez votre logo et vos couleurs :",
+featured:"Systèmes en vedette",all:"Tout voir",cats:{all:"Tous",store:"Boutiques",app:"Applis",web:"Sites",system:"Gestion"},
+from:"Dès",cur:"SAR",view:"Détails",
+pkT:"Deux formules, à vous de choisir",pkP:"Chaque système existe dans les deux formules.",cmpT:"Comparatif des prix",
+pA:"Code seul",pAd:"Code source uniquement — le déploiement est externe.",pAf:["Code source complet avec base de données","Guide d'installation","Mises à jour 6 mois","Support par ticket 30 jours","Licence pour un projet"],
+pB:"Construction complète",pBd:"Nous le construisons à votre image et le lançons.",pBf:["Tout le Code seul","Votre identité appliquée","Hébergement et domaine","Publication sur les stores","Formation à l'administration","3 mois de support"],
+popular:"Le plus demandé",choose:"Choisir un système",buy:"Commander",ctaT:"Prêt à lancer ?",ctaP:"L'assistant propose un système et prépare votre identité.",
+stack:"Technologies",features:"Fonctionnalités",delivery:"Livraison",instant:"Téléchargement immédiat après confirmation",days:"jours ouvrés",demo:"Demander une démo",makeId:"Concevoir mon identité",closedMsg:"Commandes suspendues. Contactez le support.",
+supT:"Service client développeurs",supP:"Questions, aide à l'installation ou modification — ouvrez un ticket.",
+name:"Nom",email:"E-mail",phone:"Téléphone",type:"Type de demande",msg:"Message",send:"Envoyer",
+tt:{pre:"Question avant achat",install:"Aide à l'installation",custom:"Modification sur mesure",bug:"Problème technique"},
+hours:"Horaires",hoursV:"Dim – Jeu, 9 h – 21 h (heure de Riyad)",resp:"Délai de réponse",respV:"Moins de 2 heures",
+faqT:"FAQ",faq:[["Le code m'appartient-il ?","Oui, vous recevez le code source complet et une licence."],["Quelle différence entre les formules ?","Code seul : vous déployez. Complète : nous appliquons votre identité et lançons."],["Pouvez-vous ajouter des fonctions ?","Oui, ouvrez un ticket « Modification sur mesure »."],["Comment payer ?","Notre équipe vous envoie un lien de paiement après la commande."]],
+ticketOk:"Ticket envoyé. Numéro",orderOk:"Commande reçue",orderOkP:"Notre équipe vous contactera pour confirmer et envoyer le lien de paiement. Numéro :",
+checkout:"Commande",pkg:"Formule",total:"Total",payM:"Paiement préféré",pays:["mada","Apple Pay","Carte bancaire","Virement"],attachId:"Joindre une identité",noId:"Aucune — plus tard",notes:"Remarques",confirm:"Confirmer",cancel:"Annuler",close:"Fermer",req:"Nom et e-mail requis",
+chatT:"Assistant Ramz",chatSub:"En ligne",chatPh:"Votre question ou votre projet…",chatSend:"Envoyer",chatFab:"Assistant",
+hi:"Bienvenue chez Ramz 👋\nJe peux vous aider à :\n• choisir le bon système et la formule\n• concevoir votre identité : couleurs, logo, présentation",
+q1:"Aidez-moi à choisir",q2:"Concevoir mon identité",q3:"Différence des formules",q4:"Contacter le support",q5:"Prix",
+askType:"Quel type d'activité ?",ty:{store:"Boutique en ligne",delivery:"Livraison",booking:"Réservations",edu:"Formation",company:"Site d'entreprise",realestate:"Immobilier",pos:"Caisse",food:"Restaurant"},
+askPkg:"Avez-vous un développeur, ou on le fait pour vous ?",ownDev:"J'ai un développeur — code seul",weBuild:"Faites-le pour moi",
+rec:"Je vous recommande :",recPkgA:"La formule « Code seul » vous convient. Vous pouvez quand même préparer votre identité.",recPkgB:"La formule « Complète » vous convient — concevons votre identité :",
+idIntro:"Concevons votre identité. L'aperçu se met à jour en direct :",
+idSys:"Système",idName:"Nom de marque",idTag:"Slogan (facultatif)",idAbout:"À propos du projet",idAboutPh:"Votre offre, votre public, votre différence…",
+idColors:"Couleurs",idColorsN:"La 1re est principale, la 2e pour les boutons — ajoutez-en autant que vous voulez",idAdd:"+ Ajouter",idPresets:"Idées rapides",
+idLogo:"Logo",idUp:"Téléverser le logo",idUpN:"PNG, JPG ou SVG",idRm:"Retirer",idLogoBad:"Image invalide",
+idDomain:"Domaine souhaité",idLangs:"Langues",idSave:"Enregistrer",idSaved:"Identité enregistrée ✔ Elle sera jointe à votre commande.",idNeed:"Saisissez le nom de marque",
+sec1:"Bases",sec2:"Couleurs",sec3:"Logo et domaine",
+pkgDiff:"• Code seul : vous recevez le code et le déployez.\n• Complète : nous appliquons votre identité et lançons, avec 3 mois de support.",
+goSup:"Ouvrez la page Support pour envoyer un ticket.",
+aiOff:"L'assistant IA est indisponible — utilisez les boutons.",
+admT:"Administration",admLock:"Réservé aux administrateurs.",admPass:"Mot de passe",admIn:"Connexion",admBad:"Mot de passe incorrect",
+overview:"Vue d'ensemble",orders:"Commandes",tickets:"Tickets",ids:"Identités",products:"Produits",settings:"Contrôle du site",
+kO:"Nouvelles commandes",kR:"Valeur",kT:"Tickets ouverts",kI:"Identités",
+oNo:"N°",cust:"Client",prod:"Produit",amt:"Montant",status:"Statut",
+sts:{new:"Nouveau",progress:"En cours",done:"Terminé",cancel:"Annulé"},
+noData:"Aucune donnée.",visible:"Visible",save:"Enregistrer",addP:"Ajouter",saved:"Enregistré",reset:"Valeurs par défaut",
+sBrand:"Nom et contact",setName:"Nom de la plateforme",setWa:"WhatsApp support",setMail:"E-mail support",
+sColors:"Couleurs",cNavy:"Marine (principale)",cAcc:"Orange (accent)",cBeige:"Beige (fond)",
+sHero:"Textes d'accueil",heroTL:"Titre",heroPL:"Description",heroN:"Vide = texte par défaut",
+sSec:"Sections de l'accueil",secs:{feat:"Pourquoi nous",prods:"Systèmes en vedette",steps:"Fonctionnement",idshow:"Identité",pk:"Formules",faq:"FAQ",cta:"Appel à l'action"},
+sAnn:"Bandeau d'annonce",annOn:"Afficher",annTx:"Texte",
+sChat:"Chatbot",chatOn:"Activer l'assistant",chatHi:"Message d'accueil (facultatif)",
+sLang:"Langues",langOn:"Langues actives",defLang:"Langue par défaut",
+sStore:"Boutique",ordersOpen:"Accepter les commandes",
+localNote:"Données enregistrées dans ce navigateur uniquement.",sharedNote:"Connecté à la base partagée.",
+rights:"Tous droits réservés",sample:"Produits et prix d'exemple, modifiables depuis l'admin.",logout:"Déconnexion",cat:"Catégorie",priceA:"Prix code",priceB:"Prix complet",dDays:"Jours",colors:"Couleurs",about:"Présentation"}
+};
+const LANG_NAMES={ar:"العربية",en:"English",fr:"Français"};
+let L="ar";
+const t=k=>T[L][k]??T.en[k]??k;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString(L==="ar"?"ar-SA":L==="fr"?"fr-FR":"en-US")+" "+t("cur");
+const $=s=>document.querySelector(s);
+const hexOk=c=>/^#[0-9a-f]{6}$/i.test(c||"");
+const imgOk=s=>typeof s==="string"&&/^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(s);
+
+/* ---------- catalog ---------- */
+const ICONS={
+store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16l-1 11H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>',
+app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="15" rx="2"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg>',
+system:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'};
+const tones=()=>[[cssv("--navy"),cssv("--beige")],[cssv("--acc"),"#fff"],[cssv("--beige"),cssv("--navy")],["#2a3d70","#ffd2b5"]];
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||"#1b2a52";
+const DEFAULT_PRODUCTS=[
+{id:"shop",cat:"store",ty:"store",a:1100,b:5900,d:14,on:true,stack:["Laravel","Vue","MySQL"],
+ n:{ar:"متجر إلكتروني متكامل",en:"Complete e-commerce store",fr:"Boutique en ligne complète"},
+ s:{ar:"متجر بمنتجات وخيارات ومخزون، ربط بوابات الدفع والشحن، كوبونات وتقارير مبيعات.",en:"Products, variants and stock, payment and shipping integration, coupons and sales reports.",fr:"Produits, variantes, stock, paiement, livraison, coupons et rapports."},
+ f:{ar:["لوحة تحكم كاملة للتاجر","سلة ودفع مدى وApple Pay","ربط شركات الشحن","كوبونات وعروض","تقارير وتصدير Excel"],en:["Full merchant dashboard","Cart, mada and Apple Pay","Shipping carriers","Coupons and offers","Reports and Excel export"],fr:["Tableau de bord marchand","Panier et paiement","Transporteurs","Coupons","Rapports"]}},
+{id:"delivery",cat:"app",ty:"delivery",a:1700,b:10900,d:30,on:true,stack:["Flutter","Node.js","Firebase"],
+ n:{ar:"تطبيق توصيل طلبات (3 تطبيقات)",en:"Delivery app suite (3 apps)",fr:"Suite livraison (3 applis)"},
+ s:{ar:"تطبيق العميل، تطبيق المندوب، ولوحة إدارة — تتبع مباشر على الخريطة وإشعارات.",en:"Customer app, driver app and admin panel — live map tracking and notifications.",fr:"Appli client, livreur et admin — suivi en direct."},
+ f:{ar:["تتبع المندوب لحظياً","إشعارات فورية","محفظة وعمولات","تقييم المندوبين","iOS وAndroid"],en:["Live driver tracking","Push notifications","Wallet and commissions","Driver ratings","iOS and Android"],fr:["Suivi en direct","Notifications","Portefeuille","Notes","iOS et Android"]}},
+{id:"clinic",cat:"system",ty:"booking",a:950,b:4500,d:12,on:true,stack:["Laravel","Livewire","MySQL"],
+ n:{ar:"نظام حجوزات وعيادات",en:"Clinic & booking system",fr:"Système de réservation"},
+ s:{ar:"مواعيد أطباء وخدمات، تذكير عبر الرسائل، ملفات مرضى وفواتير.",en:"Doctor and service appointments, SMS reminders, patient files and invoices.",fr:"Rendez-vous, rappels SMS, dossiers et factures."},
+ f:{ar:["تقويم مواعيد ذكي","تذكير SMS وواتساب","ملفات المرضى","فواتير ضريبية","صلاحيات للموظفين"],en:["Smart calendar","SMS & WhatsApp reminders","Patient files","Tax invoices","Staff roles"],fr:["Agenda","Rappels","Dossiers","Factures","Rôles"]}},
+{id:"lms",cat:"web",ty:"edu",a:1300,b:7200,d:20,on:true,stack:["Next.js","Node.js","PostgreSQL"],
+ n:{ar:"منصة تعليمية ودورات",en:"Courses & learning platform",fr:"Plateforme de cours"},
+ s:{ar:"بيع دورات مسجلة وبث مباشر، اختبارات وشهادات، ولوحة للمدربين.",en:"Sell recorded and live courses, quizzes and certificates, instructor dashboard.",fr:"Cours vidéo et en direct, quiz, certificats."},
+ f:{ar:["دورات فيديو محمية","اختبارات وشهادات","بث مباشر","اشتراكات وكوبونات","لوحة المدرب"],en:["Protected video","Quizzes & certificates","Live classes","Subscriptions","Instructor panel"],fr:["Vidéo protégée","Quiz","Direct","Abonnements","Espace formateur"]}},
+{id:"corp",cat:"web",ty:"company",a:300,b:1900,d:7,on:true,stack:["Next.js","Tailwind","CMS"],
+ n:{ar:"موقع شركة تعريفي",en:"Corporate website",fr:"Site d'entreprise"},
+ s:{ar:"موقع سريع متعدد اللغات مع لوحة لإدارة المحتوى والخدمات والمدونة.",en:"Fast multilingual site with a CMS for pages, services and blog.",fr:"Site rapide multilingue avec CMS."},
+ f:{ar:["متعدد اللغات","مدونة وأخبار","نماذج تواصل","تهيئة SEO","لوحة محتوى"],en:["Multilingual","Blog","Contact forms","SEO-ready","Content panel"],fr:["Multilingue","Blog","Formulaires","SEO","CMS"]}},
+{id:"pos",cat:"system",ty:"pos",a:1150,b:5400,d:14,on:true,stack:["Electron","React","SQLite"],
+ n:{ar:"نظام نقاط بيع POS",en:"Point of sale (POS)",fr:"Caisse enregistreuse"},
+ s:{ar:"كاشير يعمل بدون إنترنت، مخزون وفروع، فواتير متوافقة مع الفوترة الإلكترونية.",en:"Offline-ready cashier, stock and branches, e-invoicing compatible receipts.",fr:"Caisse hors ligne, stock, succursales, e-facture."},
+ f:{ar:["يعمل بدون إنترنت","تعدد الفروع","باركود وطابعات","فوترة إلكترونية","تقارير يومية"],en:["Works offline","Multi-branch","Barcode & printers","E-invoicing","Daily reports"],fr:["Hors ligne","Multi-sites","Code-barres","E-facture","Rapports"]}},
+{id:"estate",cat:"app",ty:"realestate",a:1050,b:5200,d:16,on:true,stack:["Flutter","Laravel","MySQL"],
+ n:{ar:"تطبيق ومنصة عقارات",en:"Real-estate app & portal",fr:"Appli immobilière"},
+ s:{ar:"عرض العقارات على الخريطة، فلاتر بحث، حسابات وسطاء، وطلبات معاينة.",en:"Listings on a map, search filters, agent accounts and viewing requests.",fr:"Annonces sur carte, filtres, agents, visites."},
+ f:{ar:["خريطة العقارات","فلاتر متقدمة","حسابات وسطاء","طلبات معاينة","تطبيق + موقع"],en:["Map listings","Advanced filters","Agent accounts","Viewing requests","App + web"],fr:["Carte","Filtres","Agents","Visites","Appli + web"]}},
+{id:"menu",cat:"store",ty:"food",a:480,b:2600,d:8,on:true,stack:["Vue","Laravel","MySQL"],
+ n:{ar:"منيو QR وطلبات مطاعم",en:"QR menu & restaurant orders",fr:"Menu QR et commandes"},
+ s:{ar:"قائمة رقمية بالباركود، طلب من الطاولة، شاشة مطبخ وتقارير.",en:"QR digital menu, table ordering, kitchen screen and reports.",fr:"Menu QR, commande à table, écran cuisine."},
+ f:{ar:["منيو بالباركود","طلب من الطاولة","شاشة المطبخ","استلام وتوصيل","تقارير المبيعات"],en:["QR menu","Table ordering","Kitchen display","Pickup & delivery","Sales reports"],fr:["Menu QR","Commande à table","Écran cuisine","Retrait","Rapports"]}}
+];
+const DEFAULT_SETTINGS={name:{ar:"رمز",en:"Ramz",fr:"Ramz"},wa:"+966 50 000 0000",mail:"support@ramz.example",
+ colors:{navy:"#1b2a52",acc:"#e8681e",beige:"#e8dcc8"},
+ hero:{ar:{t:"",p:""},en:{t:"",p:""},fr:{t:"",p:""}},
+ ann:{on:false,text:{ar:"خصم 15٪ على باقة البناء الكامل حتى نهاية الشهر",en:"15% off the full build package this month",fr:"-15 % sur la formule complète ce mois-ci"}},
+ sec:{feat:true,prods:true,steps:true,idshow:true,pk:true,faq:true,cta:true},
+ chat:{on:true,hi:{ar:"",en:"",fr:""}},
+ langs:{ar:true,en:true,fr:true},defLang:"ar",ordersOpen:true};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function mergeSettings(s){const d=clone(DEFAULT_SETTINGS);if(!s||typeof s!=="object")return d;
+  const deep=(a,b)=>{for(const k in b){if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==="object")deep(a[k],b[k]);else if(b[k]!==undefined)a[k]=b[k]}return a};
+  return deep(d,s)}
+let PRODUCTS=clone(DEFAULT_PRODUCTS);
+let SETTINGS=clone(DEFAULT_SETTINGS);
+const pn=p=>p.n?.[L]||p.n?.en||p.n?.ar||"";
+const ps=p=>p.s?.[L]||p.s?.en||p.s?.ar||"";
+const pf=p=>p.f?.[L]||p.f?.en||p.f?.ar||[];
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+const tone=p=>{const tt=tones();return tt[Math.max(0,PRODUCTS.indexOf(p))%tt.length]};
+const S=(k,lang=L)=>{const v=SETTINGS[k];return v&&typeof v==="object"?(v[lang]||v.en||v.ar||""):v};
+function applyColors(c=SETTINGS.colors){const r=document.documentElement.style;
+  if(hexOk(c.navy))r.setProperty("--navy",c.navy);if(hexOk(c.acc))r.setProperty("--acc",c.acc);if(hexOk(c.beige))r.setProperty("--beige",c.beige)}
+
+/* ---------- storage ---------- */
+let db=null,uid=null,canAdmin=false,shared=false;
+let mine={orders:[],tickets:[],ids:[]},inbox={};
+const LS="ramz_v2";
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}};
+const lsSet=v=>{try{localStorage.setItem(LS,JSON.stringify(v))}catch(e){}};
+{const s=lsGet();if(s){if(s.mine)mine={orders:s.mine.orders||[],tickets:s.mine.tickets||[],ids:s.mine.ids||[]};if(Array.isArray(s.products)&&s.products.length)PRODUCTS=s.products;if(s.settings)SETTINGS=mergeSettings(s.settings)}}
+const saveLocal=()=>lsSet({mine,products:PRODUCTS,settings:SETTINGS});
+let writing=Promise.resolve();
+function persistMine(){saveLocal();
+  if(db&&uid){writing=writing.then(()=>db.doc("inbox/"+uid).set({...mine,at:Date.now()})).catch(e=>{if(e&&e.code==="quota_exceeded")toast("⚠ storage full");})}}
+async function persistCatalog(){saveLocal();if(db&&canAdmin){try{await db.doc("store/catalog").set({products:PRODUCTS,settings:SETTINGS})}catch(e){toast("⚠")}}}
+const uidShort=()=>Math.random().toString(36).slice(2,7).toUpperCase();
+
+/* ---------- router ---------- */
+const NAV=["home","store","packages","support","admin"];
+let route="home",param=null,storeCat="all";
+function parse(){const h=location.hash.slice(1);
+  if(h.startsWith("p-")){route="product";param=h.slice(2)}
+  else if(h==="packages"){route="home";param="pk"}
+  else{route=["home","store","support","admin"].includes(h)?h:"home";param=null}}
+function enabledLangs(){return Object.keys(T).filter(k=>SETTINGS.langs[k]!==false)}
+function header(){
+  const on=v=>route===v&&!(v==="home"&&param==="pk")||(route==="product"&&v==="store")||(v==="packages"&&param==="pk");
+  const links=NAV.map(v=>`<a href="#${v}" class="${on(v)?"on":""}">${esc(t(v))}</a>`).join("");
+  $("#nav").innerHTML=links;
+  const ls=enabledLangs();
+  $("#drawer").innerHTML=`<div class="dnav">${links}</div>${ls.length>1?`<h4>${esc(t("lang"))}</h4><div class="langs">${ls.map(k=>`<button data-lang="${k}" class="${k===L?"on":""}">${LANG_NAMES[k]}</button>`).join("")}</div>`:""}
+   <div class="dlinks">${SETTINGS.chat.on?`<button class="btn btn-r btn-s" data-chat="open">${esc(t("chatT"))}</button>`:""}<a class="btn btn-o btn-s" href="#support">${esc(t("support"))}</a></div>`;
+  $("#drawer").querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+  $("#drawer").querySelectorAll("a").forEach(a=>a.addEventListener("click",closeDrawer));
+  $("#brand").textContent=S("name");
+  const ann=$("#ann");ann.hidden=!SETTINGS.ann.on||!S("ann");if(!ann.hidden)ann.textContent=SETTINGS.ann.text[L]||SETTINGS.ann.text.en||SETTINGS.ann.text.ar||"";
+}
+function closeDrawer(){$("#drawer").classList.remove("open");$("#burger").setAttribute("aria-expanded","false")}
+$("#burger").onclick=e=>{e.stopPropagation();const o=$("#drawer").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+document.addEventListener("click",e=>{if(!e.target.closest("#drawer")&&!e.target.closest("#burger"))closeDrawer()});
+function render(){
+  document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+  document.title=S("name")+" — "+t("store");
+  applyColors();header();
+  const v={home:vHome,store:vStore,product:vProduct,support:vSupport,admin:vAdmin}[route]||vHome;
+  $("#app").innerHTML=v();
+  $("#foot").innerHTML=`<div><b>${esc(S("name"))}</b> © 2026 — ${esc(t("rights"))}</div><div>${esc(SETTINGS.mail)} · <span dir="ltr">${esc(SETTINGS.wa)}</span></div><div class="small">${esc(t("sample"))}</div>`;
+  $("#chatTitle").textContent=t("chatT");$("#chatSub").textContent=t("chatSub");$("#cinput").placeholder=t("chatPh");$("#csend").textContent=t("chatSend");$("#fabT").textContent=t("chatFab");
+  $("#fab").hidden=!SETTINGS.chat.on;if(!SETTINGS.chat.on)$("#chat").classList.remove("open");
+  dock();bindView();
+}
+addEventListener("hashchange",()=>{parse();render();if(param==="pk"){const el=$("#pk");if(el)el.scrollIntoView()}else scrollTo(0,0);closeDrawer()});
+function setLang(k){L=k;try{localStorage.setItem("ramz_lang",L)}catch(x){}render();if(started){msgs.innerHTML="";started=false;hist=[];if($("#chat").classList.contains("open"))openChat()}}
+
+/* ---------- views ---------- */
+function card(p){const[bg,fg]=tone(p);
+  return `<a class="pc" href="#p-${esc(p.id)}"><div class="top" style="background:${esc(bg)};color:${esc(fg)}"><span class="tag">${esc(t("cats")[p.cat]||p.cat)}</span>${ICONS[p.cat]||ICONS.web}</div>
+  <div class="body"><h3>${esc(pn(p))}</h3><p class="mute small">${esc(ps(p))}</p><div class="stack">${(p.stack||[]).map(s=>`<span>${esc(s)}</span>`).join("")}</div>
+  <div class="price"><span class="mute">${esc(t("from"))}</span><b>${fmt(Math.min(p.a,p.b))}</b></div></div></a>`}
+const visible=()=>PRODUCTS.filter(p=>p.on!==false);
+function vHome(){
+  const sec=SETTINGS.sec,ht=SETTINGS.hero[L]||{};
+  const ic=['<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>','<circle cx="12" cy="12" r="9"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1.5"/>','<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/>','<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>'];
+  const techs=["Laravel","Flutter","Next.js","Vue","React","Node.js","MySQL","Firebase"];
+  let h=`<section class="hero band"><div class="wrap">
+   <div><span class="eyebrow"><i></i>${esc(t("eyebrow"))}</span><h1>${esc(ht.t||t("heroT"))}</h1><p class="lead">${esc(ht.p||t("heroP"))}</p>
+   <div class="acts"><a class="btn btn-r" href="#store">${esc(t("browse"))}</a>${SETTINGS.chat.on?`<button class="btn btn-o" data-chat="choose">${esc(t("askBot"))}</button>`:""}</div>
+   <div class="stats"><div><b>${visible().length}+</b><span>${esc(t("st1"))}</span></div><div><b>${enabledLangs().length}</b><span>${esc(t("st2"))}</span></div><div><b>2</b><span>${esc(t("st3"))}</span></div></div></div>
+   <div class="stage" aria-hidden="true">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>yourbrand.sa/dashboard</span></div>
+     <div class="in"><div class="sb"><b></b><i></i><i></i><i></i><i></i><i></i></div>
+     <div class="mn"><div class="kp"><div><small>Orders</small>1,284</div><div><small>Revenue</small>86.4K</div><div><small>Customers</small>3,902</div></div>
+     <div class="chart">${[38,52,45,64,80,58,92,70].map((v,i)=>`<i style="height:${v}%;animation-delay:${i*60}ms"></i>`).join("")}</div></div></div></div>
+    <div class="ph"><div class="hd"><i></i></div><div class="gd"><i></i><i></i><i></i><i></i></div><div class="ft"></div></div>
+    <div class="tagf"><span><i style="background:var(--navy)"></i><i style="background:var(--acc)"></i><i style="background:var(--beige)"></i></span>${esc(t("applied"))} ✓</div>
+   </div></div></section>
+   <div class="strip"><div class="wrap">${techs.map(x=>`<b>${x}</b>`).join("")}</div></div>`;
+  if(sec.feat)h+=`<section class="band"><div class="wrap"><h2>${esc(t("whyT"))}</h2><div class="feat" style="margin-top:20px">${[1,2,3,4].map(i=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${ic[i-1]}</svg><h3>${esc(t("w"+i+"t"))}</h3><p class="mute small" style="margin:0">${esc(t("w"+i))}</p></div>`).join("")}</div></div></section>`;
+  if(sec.prods)h+=`<section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec-h"><h2 style="margin:0">${esc(t("featured"))}</h2><a class="btn btn-n btn-s" href="#store">${esc(t("all"))}</a></div><div class="cards">${visible().slice(0,4).map(card).join("")}</div></div></section>`;
+  if(sec.steps)h+=`<section class="band"><div class="wrap"><h2>${esc(t("howT"))}</h2><div class="steps" style="margin-top:20px">${[1,2,3,4].map(i=>`<div><b>${i}</b><h3 style="margin-top:8px">${esc(t("h"+i))}</h3><p class="mute small">${esc(t("h"+i+"p"))}</p></div>`).join("")}</div></div></section>`;
+  if(sec.idshow&&SETTINGS.chat.on)h+=`<section class="band" style="background:var(--navy);color:#f4ede1"><div class="wrap idshow"><div><h2>${esc(t("idsT"))}</h2><p style="opacity:.8">${esc(t("idsP"))}</p>
+   <ul>${[1,2,3,4].map(i=>`<li style="border-color:rgba(244,237,225,.15)">${esc(t("ids"+i))}</li>`).join("")}</ul><button class="btn btn-r" data-chat="identity">${esc(t("idsBtn"))}</button></div>
+   <div class="fakechat" style="color:var(--ink)"><div class="m me">${esc(t("fc1"))}</div><div class="m bot">${esc(t("fc2"))}</div>
+   ${idPreview({brand:"Oud & Gold",tagline:L==="ar"?"عطور فاخرة":"Luxury fragrances",colors:["#111111","#c9a24a","#f3ead7","#6b4e1e"],logo:""})}</div></div></section>`;
+  if(sec.pk)h+=pkgBlock();
+  if(sec.faq)h+=`<section class="band"><div class="wrap" style="max-width:860px"><h2>${esc(t("faqT"))}</h2>${t("faq").map(([q,a])=>`<details><summary>${esc(q)}</summary><p class="mute" style="margin:8px 0 0">${esc(a)}</p></details>`).join("")}</div></section>`;
+  if(sec.cta)h+=`<section class="band" style="padding-top:0"><div class="wrap cta"><div><h2>${esc(t("ctaT"))}</h2><p style="margin:6px 0 0;opacity:.9">${esc(t("ctaP"))}</p></div><div class="acts" style="margin:0">${SETTINGS.chat.on?`<button class="btn btn-n" data-chat="choose">${esc(t("askBot"))}</button>`:""}<a class="btn" style="background:#fff;color:#1b2235" href="#store">${esc(t("browse"))}</a></div></div></section>`;
+  return h;
+}
+function vStore(){
+  const list=visible().filter(p=>storeCat==="all"||p.cat===storeCat);
+  return `<section class="band"><div class="wrap"><h1>${esc(t("store"))}</h1>
+  <div class="filters">${Object.entries(t("cats")).map(([k,v])=>`<button class="chip ${storeCat===k?"on":""}" data-cat="${k}">${esc(v)}</button>`).join("")}</div>
+  <div class="cards">${list.map(card).join("")||`<div class="empty">${esc(t("noData"))}</div>`}</div></div></section>`;
+}
+function pkgBlock(){
+  return `<section class="band" style="background:var(--beige);color:#141c38" id="pk"><div class="wrap"><h2>${esc(t("pkT"))}</h2><p style="opacity:.75">${esc(t("pkP"))}</p>
+  <div class="pk" style="margin-top:22px">
+   <div class="pkg" style="background:#fffdf9;color:#141c38;border-color:transparent"><h3>${esc(t("pA"))}</h3><p class="small" style="opacity:.75">${esc(t("pAd"))}</p><ul>${t("pAf").map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn btn-n" href="#store">${esc(t("choose"))}</a></div>
+   <div class="pkg full"><span class="badge">${esc(t("popular"))}</span><h3>${esc(t("pB"))}</h3><p class="small" style="opacity:.8">${esc(t("pBd"))}</p><ul>${t("pBf").map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn btn-r" href="#store">${esc(t("choose"))}</a></div>
+  </div>
+  </div></section>`;
+}
+function vProduct(){
+  const p=byId(param);if(!p)return vStore();const[bg,fg]=tone(p);const open=SETTINGS.ordersOpen!==false;
+  return `<section class="band"><div class="wrap"><p class="small"><a href="#store">${esc(t("store"))}</a> / ${esc(pn(p))}</p>
+  <div class="pd"><div><div class="shot" style="background:${esc(bg)};color:${esc(fg)}">${ICONS[p.cat]||ICONS.web}</div>
+   <h1>${esc(pn(p))}</h1><p class="mute" style="font-size:18px">${esc(ps(p))}</p>
+   <h3 style="margin-top:20px">${esc(t("stack"))}</h3><div class="stack">${(p.stack||[]).map(s=>`<span>${esc(s)}</span>`).join("")}</div>
+   <h3 style="margin-top:20px">${esc(t("features"))}</h3><ul class="fl">${pf(p).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="sticky"><div class="box">${open?"":`<div class="closed">${esc(t("closedMsg"))}</div>`}
+   <label class="opt"><div class="row"><span><input type="radio" name="pk" value="a" checked>${esc(t("pA"))}</span><span style="color:var(--acc);white-space:nowrap">${fmt(p.a)}</span></div><div class="small mute">${esc(t("pAd"))} · ${esc(t("instant"))}</div></label>
+   <label class="opt"><div class="row"><span><input type="radio" name="pk" value="b">${esc(t("pB"))}</span><span style="color:var(--acc);white-space:nowrap">${fmt(p.b)}</span></div><div class="small mute">${esc(t("pBd"))} · ${esc(p.d)} ${esc(t("days"))}</div></label>
+   <button class="btn btn-r" style="width:100%" id="buyBtn" ${open?"":"disabled"}>${esc(t("buy"))}</button>
+   ${SETTINGS.chat.on?`<button class="btn btn-o" style="width:100%;margin-top:10px" data-chat="identity" data-pid="${esc(p.id)}">${esc(t("makeId"))}</button>`:""}
+   <a class="btn" style="width:100%;margin-top:4px" href="#support">${esc(t("demo"))}</a>
+  </div></div></div></div></section>`;
+}
+function vSupport(){
+  return `<section class="band"><div class="wrap"><h1>${esc(t("supT"))}</h1><p class="mute" style="max-width:40em">${esc(t("supP"))}</p>
+  <div class="sup" style="margin-top:22px"><div><div class="contact">
+   <div><b>WhatsApp</b><br><span dir="ltr">${esc(SETTINGS.wa)}</span></div><div><b>${esc(t("email"))}</b><br>${esc(SETTINGS.mail)}</div>
+   <div><b>${esc(t("hours"))}</b><br>${esc(t("hoursV"))}</div><div><b>${esc(t("resp"))}</b><br>${esc(t("respV"))}</div></div>
+   ${SETTINGS.chat.on?`<button class="btn btn-n" style="margin-top:16px" data-chat="open">${esc(t("chatT"))}</button>`:""}</div>
+  <form class="box" id="tform"><div class="grid2"><div class="field"><label for="tn">${esc(t("name"))}</label><input id="tn" required></div><div class="field"><label for="te">${esc(t("email"))}</label><input id="te" type="email" required></div></div>
+   <div class="grid2"><div class="field"><label for="tp">${esc(t("phone"))}</label><input id="tp" type="tel" dir="ltr"></div><div class="field"><label for="tt">${esc(t("type"))}</label><select id="tt">${Object.entries(t("tt")).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("")}</select></div></div>
+   <div class="field"><label for="tpr">${esc(t("prod"))}</label><select id="tpr"><option value="">—</option>${visible().map(p=>`<option value="${esc(p.id)}">${esc(pn(p))}</option>`).join("")}</select></div>
+   <div class="field"><label for="tm">${esc(t("msg"))}</label><textarea id="tm" required></textarea></div>
+   <button class="btn btn-r">${esc(t("send"))}</button><p class="note" id="tmsg"></p></form></div></div></section>`;
+}
+
+/* ---------- admin ---------- */
+let admOK=false,admTab="overview",draft=null;
+try{admOK=sessionStorage.getItem("ramz_adm")==="1"}catch(e){}
+function allRecs(){
+  const recs=shared?Object.entries(inbox):[["local",mine]];
+  const orders=[],tickets=[],ids=[];
+  for(const[u,r]of recs){(r.orders||[]).forEach(o=>orders.push({...o,_u:u}));(r.tickets||[]).forEach(o=>tickets.push({...o,_u:u}));(r.ids||[]).forEach(o=>ids.push({...o,_u:u}))}
+  const by=(a,b)=>(b.at||0)-(a.at||0);return{orders:orders.sort(by),tickets:tickets.sort(by),ids:ids.sort(by)};
+}
+const dt=n=>n?new Date(n).toLocaleDateString(L==="ar"?"ar-SA":L,{day:"numeric",month:"short"}):"";
+const stSel=(kind,o)=>`<select data-st="${kind}" data-u="${esc(o._u)}" data-id="${esc(o.id)}">${Object.entries(t("sts")).map(([k,v])=>`<option value="${k}" ${o.status===k?"selected":""}>${esc(v)}</option>`).join("")}</select>`;
+const pname=id=>{const p=byId(id);return p?pn(p):(id||"—")};
+function vAdmin(){
+  if(!admOK&&!canAdmin) return `<section class="band"><div class="wrap" style="max-width:420px"><h1>${esc(t("admT"))}</h1><p class="mute">${esc(t("admLock"))}</p>
+   <form class="box" id="aform"><div class="field"><label for="ap">${esc(t("admPass"))}</label><input id="ap" type="password"></div><button class="btn btn-n">${esc(t("admIn"))}</button><p class="note" id="amsg">Demo: admin123</p></form></div></section>`;
+  const R=allRecs();const tabs=["overview","orders","tickets","ids","products","settings"];
+  let body="";
+  if(admTab==="overview"){
+    const nw=R.orders.filter(o=>o.status==="new").length,val=R.orders.filter(o=>o.status!=="cancel").reduce((s,o)=>s+(+o.price||0),0);
+    body=`<div class="kpi"><div><span class="mute small">${esc(t("kO"))}</span><b>${nw}</b></div><div><span class="mute small">${esc(t("kR"))}</span><b style="font-size:22px">${fmt(val)}</b></div><div><span class="mute small">${esc(t("kT"))}</span><b>${R.tickets.filter(x=>x.status!=="done").length}</b></div><div><span class="mute small">${esc(t("kI"))}</span><b>${R.ids.length}</b></div></div>
+    <h3>${esc(t("orders"))}</h3>${ordersTable(R.orders.slice(0,5))}`;
+  }
+  if(admTab==="orders")body=ordersTable(R.orders);
+  if(admTab==="tickets")body=R.tickets.length?`<div class="scroll"><table class="stack2"><thead><tr><th>${esc(t("oNo"))}</th><th>${esc(t("cust"))}</th><th>${esc(t("type"))}</th><th>${esc(t("msg"))}</th><th>${esc(t("status"))}</th></tr></thead><tbody>${R.tickets.map(x=>`<tr><td>${esc(x.id)}<br><span class="mute">${dt(x.at)}</span></td><td>${esc(x.name)}<br><span class="mute">${esc(x.email)}</span><br><span dir="ltr" class="mute">${esc(x.phone)}</span></td><td>${esc(t("tt")[x.type]||x.type)}${x.pid?`<br><span class="mute">${esc(pname(x.pid))}</span>`:""}</td><td>${esc(x.msg)}</td><td>${stSel("tickets",x)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${esc(t("noData"))}</div>`;
+  if(admTab==="ids")body=R.ids.length?`<div class="cards">${R.ids.map(i=>`<div class="box">${idPreview(i)}<p class="small" style="margin:8px 0 0"><b>${esc(t("idSys"))}:</b> ${esc(pname(i.pid))}<br><b>${esc(t("colors"))}:</b> <span dir="ltr">${esc(normColors(i).join(" · "))}</span><br><b>${esc(t("idDomain"))}:</b> <span dir="ltr">${esc(i.domain||"—")}</span><br><b>${esc(t("idLangs"))}:</b> ${esc(i.langs||"—")}${i.about?`<br><b>${esc(t("about"))}:</b> ${esc(i.about)}`:""}<br><span class="mute">${esc(i.id)} · ${dt(i.at)}</span></p></div>`).join("")}</div>`:`<div class="empty">${esc(t("noData"))}</div>`;
+  if(admTab==="products")body=`<div class="scroll"><table class="stack2"><thead><tr><th>${esc(t("prod"))}</th><th>${esc(t("cat"))}</th><th>${esc(t("priceA"))}</th><th>${esc(t("priceB"))}</th><th>${esc(t("dDays"))}</th><th>${esc(t("visible"))}</th></tr></thead><tbody>
+   ${PRODUCTS.map((p,i)=>`<tr><td><input data-pf="ar" data-i="${i}" value="${esc(p.n.ar||"")}" style="margin-bottom:6px"><input data-pf="en" data-i="${i}" value="${esc(p.n.en||"")}" dir="ltr"></td><td><select data-pf="cat" data-i="${i}">${["store","app","web","system"].map(c=>`<option value="${c}" ${p.cat===c?"selected":""}>${esc(t("cats")[c])}</option>`).join("")}</select></td><td><input type="number" data-pf="a" data-i="${i}" value="${esc(p.a)}" style="width:110px"></td><td><input type="number" data-pf="b" data-i="${i}" value="${esc(p.b)}" style="width:110px"></td><td><input type="number" data-pf="d" data-i="${i}" value="${esc(p.d)}" style="width:80px"></td><td><input type="checkbox" data-pf="on" data-i="${i}" ${p.on!==false?"checked":""} style="width:22px;height:22px"></td></tr>`).join("")}
+   </tbody></table></div><div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-o" id="addP">+ ${esc(t("addP"))}</button><button class="btn btn-r" id="saveP">${esc(t("save"))}</button></div>`;
+  if(admTab==="settings")body=vSettings();
+  return `<section class="band"><div class="wrap"><div class="sec-h"><h1 style="margin:0">${esc(t("admT"))}</h1>${admOK?`<button class="btn btn-o btn-s" id="aout">${esc(t("logout"))}</button>`:""}</div>
+  <p class="note" style="margin-bottom:18px">${esc(shared?t("sharedNote"):t("localNote"))}</p>
+  <div class="adm"><div class="side">${tabs.map(x=>`<button data-tab="${x}" class="${admTab===x?"on":""}">${esc(t(x))}</button>`).join("")}</div><div>${body}</div></div></div></section>`;
+}
+function vSettings(){
+  if(!draft)draft=clone(SETTINGS);const d=draft;
+  const tog=(path,label,val)=>`<label class="tog">${esc(label)}<input type="checkbox" data-s="${path}" ${val?"checked":""}></label>`;
+  const inp=(path,val,attr="")=>`<input data-s="${path}" value="${esc(val)}" ${attr}>`;
+  const ls=Object.keys(T);
+  return `<form id="sform">
+  <div class="set"><h3>${esc(t("sColors"))}</h3><div class="grid3">
+   ${[["navy","cNavy"],["acc","cAcc"],["beige","cBeige"]].map(([k,l])=>`<div class="field"><label>${esc(t(l))}</label><div class="cpick"><input type="color" data-s="colors.${k}" value="${esc(d.colors[k])}"><input data-s="colors.${k}" data-hex value="${esc(d.colors[k])}" dir="ltr"></div></div>`).join("")}
+  </div></div>
+  <div class="set"><h3>${esc(t("sBrand"))}</h3><div class="grid3">${ls.map(k=>`<div class="field"><label>${esc(t("setName"))} (${LANG_NAMES[k]})</label>${inp("name."+k,d.name[k]||"")}</div>`).join("")}</div>
+   <div class="grid2"><div class="field"><label>${esc(t("setWa"))}</label>${inp("wa",d.wa,'dir="ltr"')}</div><div class="field"><label>${esc(t("setMail"))}</label>${inp("mail",d.mail,'dir="ltr"')}</div></div></div>
+  <div class="set"><h3>${esc(t("sHero"))}</h3><p class="note" style="margin-top:-6px">${esc(t("heroN"))}</p>
+   ${ls.map(k=>`<details ${k===L?"open":""}><summary>${LANG_NAMES[k]}</summary><div class="field" style="margin-top:10px"><label>${esc(t("heroTL"))}</label>${inp("hero."+k+".t",d.hero[k]?.t||"",`placeholder="${esc(T[k].heroT)}"`)}</div><div class="field"><label>${esc(t("heroPL"))}</label><textarea data-s="hero.${k}.p" placeholder="${esc(T[k].heroP)}">${esc(d.hero[k]?.p||"")}</textarea></div></details>`).join("")}</div>
+  <div class="set"><h3>${esc(t("sSec"))}</h3>${Object.entries(t("secs")).map(([k,v])=>tog("sec."+k,v,d.sec[k])).join("")}</div>
+  <div class="set"><h3>${esc(t("sAnn"))}</h3>${tog("ann.on",t("annOn"),d.ann.on)}<div class="grid3" style="margin-top:10px">${ls.map(k=>`<div class="field"><label>${esc(t("annTx"))} (${LANG_NAMES[k]})</label>${inp("ann.text."+k,d.ann.text[k]||"")}</div>`).join("")}</div></div>
+  <div class="set"><h3>${esc(t("sChat"))}</h3>${tog("chat.on",t("chatOn"),d.chat.on)}<div class="grid3" style="margin-top:10px">${ls.map(k=>`<div class="field"><label>${esc(t("chatHi"))} (${LANG_NAMES[k]})</label><textarea data-s="chat.hi.${k}" style="min-height:70px">${esc(d.chat.hi[k]||"")}</textarea></div>`).join("")}</div></div>
+  <div class="set"><h3>${esc(t("sLang"))}</h3><p class="small mute">${esc(t("langOn"))}</p>${ls.map(k=>tog("langs."+k,LANG_NAMES[k],d.langs[k]!==false)).join("")}
+   <div class="field" style="margin-top:12px"><label>${esc(t("defLang"))}</label><select data-s="defLang">${ls.map(k=>`<option value="${k}" ${d.defLang===k?"selected":""}>${LANG_NAMES[k]}</option>`).join("")}</select></div></div>
+  <div class="set"><h3>${esc(t("sStore"))}</h3>${tog("ordersOpen",t("ordersOpen"),d.ordersOpen!==false)}</div>
+  <div class="savebar"><button type="button" class="btn btn-o btn-s" id="sreset">${esc(t("reset"))}</button><button class="btn btn-r">${esc(t("save"))}</button></div></form>`;
+}
+function setPath(o,path,v){const ks=path.split(".");let c=o;for(let i=0;i<ks.length-1;i++){c[ks[i]]=c[ks[i]]||{};c=c[ks[i]]}c[ks.at(-1)]=v}
+function ordersTable(list){
+  if(!list.length)return `<div class="empty">${esc(t("noData"))}</div>`;
+  return `<div class="scroll"><table class="stack2"><thead><tr><th>${esc(t("oNo"))}</th><th>${esc(t("cust"))}</th><th>${esc(t("prod"))}</th><th>${esc(t("amt"))}</th><th>${esc(t("status"))}</th></tr></thead><tbody>
+  ${list.map(o=>`<tr><td>${esc(o.id)}<br><span class="mute">${dt(o.at)}</span></td><td>${esc(o.name)}<br><span class="mute">${esc(o.email)}</span><br><span dir="ltr" class="mute">${esc(o.phone)}</span></td><td>${esc(pname(o.pid))}<br><span class="st ${o.pkg==="b"?"st-b":"st-a"}">${esc(o.pkg==="b"?t("pB"):t("pA"))}</span>${o.idRef?`<br><span class="mute small">ID: ${esc(o.idRef)}</span>`:""}${o.notes?`<br><span class="mute small">${esc(o.notes)}</span>`:""}</td><td class="n">${fmt(o.price)}<br><span class="mute small">${esc(o.pay||"")}</span></td><td>${stSel("orders",o)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+async function setStatus(kind,u,id,val){
+  const rec=(u==="local"||u===uid)?mine:inbox[u];if(!rec)return;
+  const it=(rec[kind]||[]).find(x=>x.id===id);if(!it)return;it.status=val;
+  if(u==="local"||u===uid)persistMine();else if(db){try{await db.doc("inbox/"+u).set({...rec})}catch(e){toast("⚠")}}
+  toast(t("saved"));
+}
+
+/* ---------- bindings ---------- */
+function bindView(){
+  document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{storeCat=b.dataset.cat;render()});
+  document.querySelectorAll("#app [data-chat],#drawer [data-chat]").forEach(b=>b.onclick=()=>{closeDrawer();openChat();const m=b.dataset.chat;if(m==="choose"){addMsg("me",t("q1"));flowChoose()}if(m==="identity"){addMsg("me",t("q2"));flowIdentity(b.dataset.pid)}});
+  const bb=$("#buyBtn");if(bb)bb.onclick=()=>checkout(param,document.querySelector("input[name=pk]:checked").value);
+  const tf=$("#tform");if(tf)tf.onsubmit=e=>{e.preventDefault();const id="T-"+uidShort();
+    mine.tickets.push({id,name:$("#tn").value,email:$("#te").value,phone:$("#tp").value,type:$("#tt").value,pid:$("#tpr").value,msg:$("#tm").value,status:"new",at:Date.now()});
+    persistMine();tf.reset();$("#tmsg").textContent=t("ticketOk")+": "+id};
+  const af=$("#aform");if(af)af.onsubmit=e=>{e.preventDefault();if($("#ap").value==="admin123"){admOK=true;try{sessionStorage.setItem("ramz_adm","1")}catch(x){}render()}else $("#amsg").textContent=t("admBad")};
+  const ao=$("#aout");if(ao)ao.onclick=()=>{admOK=false;try{sessionStorage.removeItem("ramz_adm")}catch(x){}render()};
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(admTab==="settings"&&b.dataset.tab!=="settings"){draft=null;applyColors()}admTab=b.dataset.tab;render()});
+  document.querySelectorAll("[data-st]").forEach(s=>s.onchange=()=>setStatus(s.dataset.st,s.dataset.u,s.dataset.id,s.value));
+  const sp=$("#saveP");if(sp)sp.onclick=async()=>{document.querySelectorAll("[data-pf]").forEach(el=>{const p=PRODUCTS[+el.dataset.i],f=el.dataset.pf;
+      if(f==="ar"||f==="en"){p.n={...p.n,[f]:el.value};if(f==="en")p.n.fr=p.n.fr||el.value}else if(f==="on")p.on=el.checked;else if(f==="cat")p.cat=el.value;else p[f]=+el.value||0});
+    await persistCatalog();toast(t("saved"));render()};
+  const ap=$("#addP");if(ap)ap.onclick=()=>{PRODUCTS.push({id:"p"+uidShort().toLowerCase(),cat:"web",ty:"company",a:500,b:2500,d:10,on:true,stack:[],n:{ar:"منتج جديد",en:"New product",fr:"Nouveau produit"},s:{ar:"",en:"",fr:""},f:{ar:[],en:[],fr:[]}});render()};
+  const sf=$("#sform");if(sf){
+    sf.oninput=e=>{const el=e.target,path=el.dataset.s;if(!path)return;
+      let v=el.type==="checkbox"?el.checked:el.value;
+      if(path.startsWith("colors.")){if(!hexOk(v))return;sf.querySelectorAll(`[data-s="${path}"]`).forEach(x=>{if(x!==el)x.value=v});applyColors({...draft.colors,[path.split(".")[1]]:v})}
+      setPath(draft,path,v)};
+    sf.onsubmit=async e=>{e.preventDefault();if(!enabledLangsOf(draft).length)draft.langs.ar=true;if(draft.langs[draft.defLang]===false)draft.defLang=enabledLangsOf(draft)[0];
+      SETTINGS=mergeSettings(draft);draft=null;if(SETTINGS.langs[L]===false)L=SETTINGS.defLang;await persistCatalog();toast(t("saved"));render()};
+    $("#sreset").onclick=()=>{draft=clone(DEFAULT_SETTINGS);applyColors(draft.colors);render()};
+  }
+}
+const enabledLangsOf=s=>Object.keys(T).filter(k=>s.langs[k]!==false);
+
+/* ---------- checkout ---------- */
+function checkout(pid,pkg){
+  const p=byId(pid);if(!p||SETTINGS.ordersOpen===false)return;const price=pkg==="b"?p.b:p.a;
+  const myIds=[...mine.ids].sort((a,b)=>(b.pid===pid)-(a.pid===pid)||(b.at-a.at));
+  $("#modal").innerHTML=`<h2>${esc(t("checkout"))}</h2>
+  <div class="box" style="margin-bottom:16px"><b>${esc(pn(p))}</b><div class="small mute">${esc(t("pkg"))}: ${esc(pkg==="b"?t("pB"):t("pA"))}</div><div style="display:flex;justify-content:space-between;margin-top:8px"><span>${esc(t("total"))}</span><b style="color:var(--acc)">${fmt(price)}</b></div></div>
+  <form id="cof"><div class="grid2"><div class="field"><label for="cn">${esc(t("name"))}</label><input id="cn"></div><div class="field"><label for="ce">${esc(t("email"))}</label><input id="ce" type="email"></div></div>
+  <div class="field"><label for="cp">${esc(t("phone"))}</label><input id="cp" type="tel" dir="ltr"></div>
+  <div class="field"><label for="ci">${esc(t("attachId"))}</label><select id="ci"><option value="">${esc(t("noId"))}</option>${myIds.map(i=>`<option value="${esc(i.id)}">${esc(i.brand)} — ${esc(pname(i.pid))}</option>`).join("")}</select></div>
+  <div class="field"><label>${esc(t("payM"))}</label><div class="pay">${t("pays").map((x,i)=>`<label><input type="radio" name="pm" value="${esc(x)}" ${i?"":"checked"}> ${esc(x)}</label>`).join("")}</div></div>
+  <div class="field"><label for="cno">${esc(t("notes"))}</label><textarea id="cno" style="min-height:70px"></textarea></div>
+  <p class="note" id="cerr"></p><div style="display:flex;gap:10px"><button class="btn btn-r">${esc(t("confirm"))}</button><button type="button" class="btn btn-o" id="cx">${esc(t("cancel"))}</button></div></form>`;
+  if(myIds[0]&&myIds[0].pid===pid)$("#ci").value=myIds[0].id;
+  $("#ov").classList.add("open");$("#cn").focus();
+  $("#cx").onclick=closeModal;
+  $("#cof").onsubmit=e=>{e.preventDefault();const n=$("#cn").value.trim(),em=$("#ce").value.trim();if(!n||!em){$("#cerr").textContent=t("req");return}
+    const id="R-"+uidShort();
+    mine.orders.push({id,pid,pkg,price,name:n,email:em,phone:$("#cp").value,idRef:$("#ci").value,pay:document.querySelector("input[name=pm]:checked").value,notes:$("#cno").value,status:"new",at:Date.now()});
+    persistMine();
+    $("#modal").innerHTML=`<h2>${esc(t("orderOk"))} ✔</h2><p>${esc(t("orderOkP"))} <b>${esc(id)}</b></p><button class="btn btn-n" id="cx2">${esc(t("close"))}</button>`;$("#cx2").onclick=closeModal};
+}
+function closeModal(){$("#ov").classList.remove("open")}
+$("#ov").onclick=e=>{if(e.target.id==="ov")closeModal()};
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();$("#chat").classList.remove("open");closeDrawer()}});
+function toast(s){const el=$("#toast");el.textContent=s;el.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display="none",1800)}
+
+/* ---------- identity preview ---------- */
+function normColors(i){const c=Array.isArray(i.colors)?i.colors.filter(hexOk):[];if(!c.length){if(hexOk(i.primary))c.push(i.primary);if(hexOk(i.secondary))c.push(i.secondary)}return c.length?c:["#1b2a52","#e8681e"]}
+function idPreview(i){
+  const c=normColors(i),p=c[0],s=c[1]||c[0],nm=i.brand||"Brand";
+  const mark=imgOk(i.logo)?`<span class="pl"><img alt="" src="${esc(i.logo)}"></span>`:`<span class="pl" style="background:${esc(s)};color:#fff">${esc((nm.trim().charAt(0)||"B").toUpperCase())}</span>`;
+  return `<div class="prev"><div class="pb" style="background:${esc(p)};color:#fff">${mark}<span>${esc(nm)}</span></div>
+  <div class="pal">${c.map(x=>`<i style="background:${esc(x)}"></i>`).join("")}</div>
+  <div class="pc2">${i.tagline?`<b>${esc(i.tagline)}</b><br>`:""}${i.about?`<span style="color:#666">${esc(String(i.about).slice(0,120))}${String(i.about).length>120?"…":""}</span><br>`:""}<span class="pbtn" style="background:${esc(s)}">${esc(t("buy"))}</span> <span dir="ltr" style="color:#888">${esc(i.domain||"")}</span></div></div>`;
+}
+async function readLogo(file){
+  if(!file||!/^image\//.test(file.type))throw 0;
+  if(file.type==="image/svg+xml"&&file.size<60000){return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+  const url=URL.createObjectURL(file);
+  try{const img=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url});
+    const m=240,k=Math.min(1,m/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*k)),h=Math.max(1,Math.round(img.height*k));
+    const cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(img,0,0,w,h);
+    let d=cv.toDataURL("image/webp",.85);if(!d.startsWith("data:image/webp"))d=cv.toDataURL("image/png");return d}
+  finally{URL.revokeObjectURL(url)}
+}
+
+/* ---------- chatbot ---------- */
+const msgs=$("#msgs");let hist=[],started=false,sample=null,busy=false;
+function addMsg(who,text){const d=document.createElement("div");d.className="m "+who;d.textContent=text;msgs.append(d);msgs.scrollTop=1e9;return d}
+function addNode(node){const w=document.createElement("div");w.style.alignSelf="stretch";w.append(node);msgs.append(w);msgs.scrollTop=1e9;return w}
+function typing(){const d=document.createElement("div");d.className="m bot";d.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';msgs.append(d);msgs.scrollTop=1e9;return d}
+function botSay(text){return new Promise(r=>{const ty=typing();setTimeout(()=>{ty.remove();addMsg("bot",text);r()},420)})}
+function chips(list){const d=document.createElement("div");d.className="qr";list.forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>{d.remove();addMsg("me",label);fn()};d.append(b)});addNode(d)}
+const ACTIONS=()=>[[t("q1"),flowChoose],[t("q2"),()=>flowIdentity()],[t("q5"),showPrices],[t("q3"),async()=>{await botSay(t("pkgDiff"))}],[t("q4"),async()=>{await botSay(t("goSup"));location.hash="support"}]];
+function dock(){$("#dock").innerHTML="";ACTIONS().forEach(([l,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=()=>{addMsg("me",l);fn()};$("#dock").append(b)})}
+async function showPrices(){await botSay(visible().map(p=>`• ${pn(p)}: ${fmt(p.a)} / ${fmt(p.b)}`).join("\n")+`\n(${t("pA")} / ${t("pB")})`)}
+function openChat(){if(!SETTINGS.chat.on)return;$("#chat").classList.add("open");if(!started){started=true;addMsg("bot",SETTINGS.chat.hi?.[L]||t("hi"));chips(ACTIONS().slice(0,2))}setTimeout(()=>$("#cinput").focus(),50)}
+$("#fab").onclick=()=>{$("#chat").classList.contains("open")?$("#chat").classList.remove("open"):openChat()};
+$("#chatX").onclick=()=>$("#chat").classList.remove("open");
+$("#chatR").onclick=()=>{msgs.innerHTML="";hist=[];started=false;openChat()};
+function productMini(p){const b=document.createElement("button");b.type="button";b.className="mini";const[bg]=tone(p);
+  const i=document.createElement("i");i.style.background=bg;const s=document.createElement("span");
+  const nm=document.createElement("b");nm.textContent=pn(p);const pr=document.createElement("div");pr.className="small mute";pr.textContent=t("from")+" "+fmt(Math.min(p.a,p.b));
+  s.append(nm,pr);b.append(i,s);b.onclick=()=>{location.hash="p-"+p.id};return b}
+async function flowChoose(){
+  await botSay(t("askType"));
+  chips(Object.entries(t("ty")).map(([k,v])=>[v,async()=>{
+    const p=PRODUCTS.find(x=>x.ty===k&&x.on!==false)||visible()[0];
+    await botSay(t("askPkg"));
+    chips([[t("ownDev"),async()=>{await botSay(t("rec"));addNode(productMini(p));await botSay(t("recPkgA"));chips([[t("q2"),()=>flowIdentity(p.id)],[t("buy"),()=>checkout(p.id,"a")]])}],
+           [t("weBuild"),async()=>{await botSay(t("rec"));addNode(productMini(p));await botSay(t("recPkgB"));flowIdentity(p.id,{},true)}]]);
+  }]));
+}
+const PRESETS=[["#1b2a52","#e8681e","#e8dcc8"],["#111111","#c9a24a","#f3ead7"],["#0f5132","#7bc47f","#f1f7ee"],["#3a0ca3","#f72585","#fdf0f7"],["#0b4f6c","#20bf55","#fbfbff"],["#5a3e2b","#d4a373","#faedcd"]];
+async function flowIdentity(pid,prefill={},quiet){
+  if(!quiet)await botSay(t("idIntro"));
+  const st={pid:pid||prefill.pid||visible()[0]?.id,brand:prefill.brand||"",tagline:prefill.tagline||"",about:prefill.about||"",
+    colors:(Array.isArray(prefill.colors)?prefill.colors.filter(hexOk):[]).slice(0,12),logo:"",domain:prefill.domain||"",langs:prefill.langs||""};
+  if(!st.colors.length)st.colors=["#1b2a52","#e8681e","#e8dcc8"];
+  const f=document.createElement("form");f.className="idf";
+  f.innerHTML=`<h5>1 · ${esc(t("sec1"))}</h5>
+   <div class="field"><label>${esc(t("idSys"))}</label><select name="pid">${visible().map(p=>`<option value="${esc(p.id)}">${esc(pn(p))}</option>`).join("")}</select></div>
+   <div class="field"><label>${esc(t("idName"))}</label><input name="brand"></div>
+   <div class="field"><label>${esc(t("idTag"))}</label><input name="tagline"></div>
+   <div class="field"><label>${esc(t("idAbout"))}</label><textarea name="about" placeholder="${esc(t("idAboutPh"))}"></textarea></div>
+   <h5>2 · ${esc(t("sec2"))}</h5><p class="small mute" style="margin:-4px 0 8px">${esc(t("idColorsN"))}</p>
+   <div class="cols"></div><button type="button" class="btn btn-o btn-s addc" style="width:100%">${esc(t("idAdd"))}</button>
+   <div class="small mute" style="margin-top:10px">${esc(t("idPresets"))}</div><div class="pres">${PRESETS.map((p,i)=>`<button type="button" data-pr="${i}" aria-label="preset">${p.map(c=>`<i style="background:${c}"></i>`).join("")}</button>`).join("")}</div>
+   <h5 style="margin-top:14px">3 · ${esc(t("sec3"))}</h5>
+   <div class="field"><label class="up"><span class="ph0 lgimg"></span><span><span class="lgt">${esc(t("idUp"))}</span><br><span class="small mute">${esc(t("idUpN"))}</span></span><input type="file" accept="image/*" name="logo" hidden></label><button type="button" class="btn btn-s rml" style="display:none;margin-top:4px">${esc(t("idRm"))}</button></div>
+   <div class="grid2" style="grid-template-columns:1fr 1fr;gap:8px"><div class="field"><label>${esc(t("idDomain"))}</label><input name="domain" dir="ltr" placeholder="mybrand.sa"></div><div class="field"><label>${esc(t("idLangs"))}</label><input name="langs" placeholder="العربية، English"></div></div>
+   <div class="pv"></div><p class="small err" style="color:var(--acc2);margin:0 0 6px"></p><button class="btn btn-r btn-s" style="width:100%">${esc(t("idSave"))}</button>`;
+  const E=f.elements;
+  for(const k of["pid","brand","tagline","about","domain","langs"])if(st[k]&&E[k])E[k].value=st[k];
+  const upd=()=>{for(const k of["pid","brand","tagline","about","domain","langs"])st[k]=E[k].value;f.querySelector(".pv").innerHTML=idPreview(st)};
+  const drawCols=()=>{const box=f.querySelector(".cols");box.innerHTML="";
+    st.colors.forEach((c,i)=>{const r=document.createElement("div");r.className="crow";
+      r.innerHTML=`<input type="color" value="${esc(c)}" aria-label="colour"><input class="hex" value="${esc(c)}" maxlength="7" aria-label="hex"><button type="button" class="x" aria-label="remove" ${st.colors.length<2?"disabled":""}>×</button>`;
+      const[cp,hx,x]=r.children;
+      cp.oninput=()=>{st.colors[i]=cp.value;hx.value=cp.value;upd()};
+      hx.oninput=()=>{let v=hx.value.trim();if(!v.startsWith("#"))v="#"+v;if(hexOk(v)){st.colors[i]=v;cp.value=v;upd()}};
+      x.onclick=()=>{st.colors.splice(i,1);drawCols();upd()};box.append(r)})};
+  f.querySelector(".addc").onclick=()=>{const rnd="#"+Math.floor(Math.random()*0xffffff).toString(16).padStart(6,"0");st.colors.push(rnd);drawCols();upd()};
+  f.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>{st.colors=[...PRESETS[+b.dataset.pr]];drawCols();upd()});
+  E.logo.onchange=async()=>{try{st.logo=await readLogo(E.logo.files[0]);const im=document.createElement("img");im.alt="";im.src=st.logo;im.className="lgimg";f.querySelector(".lgimg").replaceWith(im);f.querySelector(".lgt").textContent=E.logo.files[0].name;f.querySelector(".rml").style.display="inline-flex";f.querySelector(".err").textContent=""}catch(e){f.querySelector(".err").textContent=t("idLogoBad")}upd()};
+  f.querySelector(".rml").onclick=()=>{st.logo="";E.logo.value="";const s=document.createElement("span");s.className="ph0 lgimg";f.querySelector(".lgimg").replaceWith(s);f.querySelector(".lgt").textContent=t("idUp");f.querySelector(".rml").style.display="none";upd()};
+  f.oninput=e=>{if(e.target.closest(".crow"))return;upd()};
+  f.onsubmit=async e=>{e.preventDefault();upd();if(!st.brand.trim()){f.querySelector(".err").textContent=t("idNeed");E.brand.focus();return}
+    const id="ID-"+uidShort();mine.ids.push({...st,colors:[...st.colors],id,at:Date.now()});persistMine();
+    f.querySelectorAll("input,select,button,textarea").forEach(x=>x.disabled=true);
+    await botSay(t("idSaved")+" ("+id+")");
+    if(sample)hist.push({role:"user",content:`[Saved identity ${id}: brand "${st.brand}", system ${st.pid}, colours ${st.colors.join(", ")}, logo ${st.logo?"uploaded":"none"}]`},{role:"assistant",content:"OK."});
+    const p=byId(st.pid);if(p)chips([[t("buy")+" — "+t("pB"),()=>checkout(p.id,"b")],[t("buy")+" — "+t("pA"),()=>checkout(p.id,"a")]])};
+  drawCols();upd();addNode(f);
+}
+function sysPrompt(){
+  const cat=visible().map(p=>({id:p.id,name:pn(p),category:p.cat,summary:ps(p),code_only_price:p.a,full_build_price:p.b,build_days:p.d,stack:p.stack}));
+  return `You are the friendly sales & support assistant of "${S("name")}", a platform that sells ready-made software source code (apps, websites, stores, systems).
+Two packages for every product: (a) "${t("pA")}" — source code only, customer deploys externally; (b) "${t("pB")}" — we apply the customer's identity, install, deploy and support 3 months. Prices in SAR.
+Catalog JSON: ${JSON.stringify(cat)}
+Jobs: 1) help the visitor pick the right product and package — ask at most one short question at a time, then call show_products with 1-3 ids. 2) help design their brand identity for the system they want: any number of colours (convert colour names they mention to hex), a logo they upload in the form, a project brief, tagline, domain, languages. When you know enough (or they ask), call open_identity_form with everything gathered (colors as hex array, about as a short brief you write from what they said) — the form lets them upload the logo and save.
+Payment is arranged by the sales team after an order; never claim a payment was made. Technical problems → suggest the Support page ticket. Never invent products, prices or features.
+Reply in ${L==="ar"?"Arabic (warm Saudi-friendly tone, concise)":L==="fr"?"French":"English"}, plain text, under 80 words.`;
+}
+async function askAI(text){
+  if(busy)return;
+  if(!sample){await botSay(t("aiOff"));chips(ACTIONS().slice(0,3));return}
+  busy=true;hist.push({role:"user",content:text});const bub=typing();let got=false;
+  try{
+    const r=await sample([{role:"user",content:sysPrompt()},{role:"assistant",content:"OK."},...hist.slice(-14)],{cache:false,
+      onText:({text})=>{if(text&&text!=="Thinking..."){got=true;bub.textContent=text;msgs.scrollTop=1e9}},
+      tools:[{name:"show_products",description:"Show product cards in the chat",inputSchema:{type:"object",properties:{ids:{type:"array",items:{type:"string"}}},required:["ids"]},
+        execute:({ids})=>{(ids||[]).map(byId).filter(Boolean).slice(0,3).forEach(p=>addNode(productMini(p)));return{shown:ids}}},
+       {name:"open_identity_form",description:"Open the brand identity designer form, prefilled. The visitor uploads the logo there and saves.",inputSchema:{type:"object",properties:{pid:{type:"string"},brand:{type:"string"},tagline:{type:"string"},about:{type:"string"},colors:{type:"array",items:{type:"string",description:"#RRGGBB"}},domain:{type:"string"},langs:{type:"string"}}},
+        execute:(a)=>{flowIdentity(a&&byId(a.pid)?a.pid:undefined,a||{},true);return{opened:true}}}]});
+    const out=(r&&r.text)||"";bub.textContent=out||"✓";hist.push({role:"assistant",content:out||"✓"});
+  }catch(e){bub.textContent=e&&e.code==="rate_limited"?"⏳":t("aiOff");if(e&&e.code==="not_granted")sample=null}
+  busy=false;
+}
+$("#cform").onsubmit=e=>{e.preventDefault();const v=$("#cinput").value.trim();if(!v)return;$("#cinput").value="";openChat();addMsg("me",v);askAI(v)};
+
+/* ---------- boot ---------- */
+L=SETTINGS.defLang||"ar";
+try{const sl=localStorage.getItem("ramz_lang");if(sl&&T[sl]&&SETTINGS.langs[sl]!==false)L=sl}catch(e){}
+if(SETTINGS.langs[L]===false)L=enabledLangs()[0]||"ar";
+parse();render();if(param==="pk")setTimeout(()=>$("#pk")?.scrollIntoView(),50);
+
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  claude.use("sample").then(s=>{sample=s}).catch(()=>{});
+  try{
+    const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!d||!u)return;db=d;uid=await u.id();if(!uid)return;
+    canAdmin=!!(await u.canEdit().catch(()=>false));
+    db.doc("store/catalog").onSnapshot(s=>{if(s.exists){const v=s.data();if(Array.isArray(v.products)&&v.products.length)PRODUCTS=clone(v.products);if(v.settings)SETTINGS=mergeSettings(clone(v.settings));saveLocal();if(!(route==="admin"&&draft))render()}},()=>{});
+    const me=await db.doc("inbox/"+uid).get();
+    if(me.exists){const v=me.data();mine={orders:[...(v.orders||[])],tickets:[...(v.tickets||[])],ids:[...(v.ids||[])]}}
+    else if(mine.orders.length||mine.tickets.length||mine.ids.length)persistMine();
+    shared=true;
+    if(canAdmin)db.collection("inbox").onSnapshot(q=>{inbox={};q.docs.forEach(x=>{const v=x.data();inbox[x.id]={orders:[...(v.orders||[])],tickets:[...(v.tickets||[])],ids:[...(v.ids||[])]}});if(route==="admin"&&!draft)render()},()=>{});
+    if(!(route==="admin"&&draft))render();
+  }catch(e){shared=false}
+})();
+}
+</script>
+</body>
+</html>
